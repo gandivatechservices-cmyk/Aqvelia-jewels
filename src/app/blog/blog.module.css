@@ -1,0 +1,134 @@
+.pageContainer {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 5vw, 64px);
+  padding-bottom: 80px;
+  width: 100%;
+}
+
+
+
+/* BLOG ARTICLES GRID */
+.articlesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.articleCard {
+  background: #ffffff;
+  border: 1px solid #E9E2D8;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+  box-shadow: 0 4px 16px rgba(36, 35, 33, 0.03);
+}
+
+.articleCard:hover {
+  transform: translateY(-4px);
+  border-color: #C5A16B;
+  box-shadow: 0 10px 24px rgba(167, 123, 63, 0.12);
+}
+
+.imageWrap {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: #FAF8F4;
+  position: relative;
+}
+
+.articleImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.articleCard:hover .articleImg {
+  transform: scale(1.05);
+}
+
+.articleCategoryBadge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #211A14;
+  color: #FAF8F4;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.cardBody {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #77716A;
+}
+
+.articleTitle {
+  font-family: var(--font-serif, "Playfair Display", serif);
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: #242321;
+  line-height: 1.35;
+  margin: 0;
+  transition: color 0.2s ease;
+}
+
+.articleCard:hover .articleTitle {
+  color: #A77B3F;
+}
+
+.articleExcerpt {
+  font-size: 0.82rem;
+  color: #55504A;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.readMoreLink {
+  margin-top: auto;
+  padding-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #A77B3F;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.readMoreLink:hover {
+  color: #8C6430;
+}
+
+@media (max-width: 992px) {
+  .articlesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .articlesGrid {
+    grid-template-columns: 1fr;
+  }
+}

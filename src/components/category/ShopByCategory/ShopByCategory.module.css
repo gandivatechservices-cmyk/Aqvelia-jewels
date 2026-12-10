@@ -1,0 +1,117 @@
+.section {
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: clamp(16px, 2.5vw, 24px);
+  padding: 0 4px;
+}
+
+.headerTitles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.title {
+  font-family: var(--font-serif, "Playfair Display", serif);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 400;
+  color: #242321;
+  line-height: 1.2;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  font-family: var(--font-sans, "Montserrat", sans-serif);
+  font-size: 0.8rem;
+  color: #77716A;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.viewAllBtn {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #4A4641;
+  background-color: transparent;
+  border: none;
+  padding: 4px 0;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+
+.viewAllBtn:hover {
+  color: #A77B3F;
+}
+
+.viewAllArrow {
+  font-size: 0.85rem;
+  transition: transform 0.15s ease;
+}
+
+.viewAllBtn:hover .viewAllArrow {
+  transform: translateX(2px);
+}
+
+/* CATEGORY GRID */
+.categoryGrid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+@media (max-width: 1200px) {
+  .categoryGrid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .categoryGrid {
+    display: flex;
+    overflow-x: auto;
+    gap: 14px;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .categoryGrid>* {
+    flex: 0 0 92px;
+  }
+}
+
+/* Fallback messages */
+.emptyMessage {
+  padding: 32px;
+  text-align: center;
+  color: #77716A;
+  font-size: 0.875rem;
+  background-color: #FAF8F4;
+  border: 1px dashed #E9E2D8;
+  border-radius: 8px;
+  width: 100%;
+  grid-column: 1 / -1;
+}
+
+.errorMessage {
+  padding: 24px;
+  text-align: center;
+  color: #b91c1c;
+  font-size: 0.875rem;
+  background-color: #fef2f2;
+  border-radius: 8px;
+  width: 100%;
+  grid-column: 1 / -1;
+}

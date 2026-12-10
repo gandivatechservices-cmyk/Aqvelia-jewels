@@ -1,0 +1,331 @@
+/* ============================================================
+   Verify Email Page — CSS Module
+   Follows the exact same design tokens as AuthForm.module.css
+   ============================================================ */
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  padding: 40px 36px;
+  background-color: #ffffff;
+  border: 1px solid #E9E2D8;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
+  box-sizing: border-box;
+}
+
+/* ---- Brand header (logo) ---- */
+.brandHeader {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.logoLink {
+  display: inline-flex;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+.logoLink:hover {
+  opacity: 0.85;
+}
+
+/* ---- Email icon ---- */
+.iconWrapper {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0 20px;
+}
+
+.iconInner {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FAF5EE 0%, #d1fae5 100%);
+  border: 2px solid #a7f3d0;
+  color: #A77B3F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+/* ---- Heading ---- */
+.heading {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.heading h2 {
+  font-family: var(--font-serif, "Playfair Display", serif);
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: #242321;
+}
+
+.heading p {
+  margin: 0;
+  color: #77716A;
+  line-height: 1.55;
+  font-size: 0.875rem;
+}
+
+.heading p strong {
+  color: #4A4641;
+  font-weight: 600;
+}
+
+/* ---- Form ---- */
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- OTP fieldset ---- */
+.otpFieldset {
+  border: none;
+  margin: 0 0 20px;
+  padding: 0;
+}
+
+.otpFieldset:disabled {
+  opacity: 0.6;
+}
+
+.otpLabel {
+  display: block;
+  font-size: 0.8438rem;
+  font-weight: 600;
+  color: #4A4641;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+/* ---- Six digit boxes ---- */
+.otpInputs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.otpInput {
+  width: 52px;
+  height: 60px;
+  border: 1.5px solid #E9E2D8;
+  border-radius: 8px;
+  background-color: #f9fafb;
+  color: #242321;
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  -moz-appearance: textfield;
+  box-sizing: border-box;
+  font-family: 'Courier New', Courier, monospace;
+  letter-spacing: 0;
+}
+
+.otpInput::-webkit-outer-spin-button,
+.otpInput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+.otpInput:hover:not(:disabled) {
+  border-color: #D8CEBF;
+  background-color: #ffffff;
+}
+
+.otpInput:focus {
+  border-color: #A77B3F;
+  box-shadow: 0 0 0 3px rgba(167, 123, 63, 0.12);
+  background-color: #ffffff;
+}
+
+.otpInputError {
+  border-color: #fca5a5 !important;
+  background-color: #fef2f2 !important;
+  animation: shake 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(3px);  }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px);  }
+}
+
+/* ---- Error ---- */
+.error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.8438rem;
+  line-height: 1.4;
+  border: 1px solid #fee2e2;
+  color: #b91c1c;
+  background-color: #fef2f2;
+}
+
+/* ---- Success ---- */
+.success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.8438rem;
+  line-height: 1.4;
+  border: 1px solid #a7f3d0;
+  color: #8E662F;
+  background-color: #FAF5EE;
+}
+
+/* ---- Submit button ---- */
+.submit {
+  width: 100%;
+  height: 48px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 6px;
+  color: #ffffff;
+  background-color: #A77B3F;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px rgba(167, 123, 63, 0.2);
+}
+
+.submit:hover:not(:disabled) {
+  background-color: #211A14;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(167, 123, 63, 0.28);
+}
+
+.submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---- Spinner ---- */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---- Footer ---- */
+.footer {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #F3EFE9;
+  text-align: center;
+  font-size: 0.875rem;
+  color: #77716A;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.cooldownText {
+  font-size: 0.8438rem;
+  color: #A39D94;
+}
+
+.cooldownText strong {
+  color: #4A4641;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Resend button ---- */
+.resendBtn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #A77B3F;
+  cursor: pointer;
+  text-decoration: underline;
+  transition: color 0.15s ease;
+}
+
+.resendBtn:hover:not(:disabled) {
+  color: #211A14;
+}
+
+.resendBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---- Back link ---- */
+.backLink a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #A77B3F;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.backLink a:hover {
+  color: #211A14;
+  text-decoration: underline;
+}
+
+/* ---- Mobile ---- */
+@media (max-width: 480px) {
+  .card {
+    padding: 30px 20px;
+  }
+
+  .otpInput {
+    width: 44px;
+    height: 52px;
+    font-size: 1.25rem;
+    border-radius: 6px;
+  }
+
+  .otpInputs {
+    gap: 7px;
+  }
+}

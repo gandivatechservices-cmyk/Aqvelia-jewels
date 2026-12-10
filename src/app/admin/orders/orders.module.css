@@ -1,0 +1,293 @@
+.table {
+  background: var(--color-surface, #fff);
+}
+
+.page {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.muted {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.pageTitle {
+  margin-bottom: 20px !important;
+}
+
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+  min-width: 0;
+}
+
+.statCard :global(.ant-statistic-content) {
+  font-size: 20px;
+  word-break: break-word;
+}
+
+.statCard {
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.statIcon {
+  margin-right: 4px;
+  color: #8E662F;
+}
+
+.tableCard {
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.tableRow:hover td {
+  background: #f8faf9 !important;
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.searchInput {
+  flex: 1 1 220px;
+  min-width: 160px;
+  max-width: 320px;
+}
+
+.statusFilter {
+  flex: 1 1 160px;
+  min-width: 140px;
+  max-width: 220px;
+}
+
+.refundFilter {
+  flex: 1 1 130px;
+  min-width: 120px;
+  max-width: 170px;
+}
+
+.dateFilter {
+  flex: 1 1 220px;
+  min-width: 200px;
+  max-width: 280px;
+}
+
+.resultCount {
+  margin-left: auto;
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .filterBar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .searchInput,
+  .statusFilter,
+  .refundFilter,
+  .dateFilter {
+    max-width: none;
+    width: 100%;
+  }
+
+  .resultCount {
+    margin-left: 0;
+  }
+}
+
+.orderLink {
+  display: block;
+}
+
+.orderIdChip {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: #8E662F;
+  background: #FAF5EE;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.placedDate {
+  margin-top: 4px;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.customerCell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+}
+
+.customerAvatar {
+  flex-shrink: 0;
+  background: #8E662F;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.customerTextCol {
+  min-width: 0;
+}
+
+.customerName {
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.customerEmail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.itemsTag {
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.totalValue {
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.statusTag {
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.shippingInfo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.deliveredInfo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #8E662F;
+  font-weight: 600;
+}
+
+.refundedValue {
+  font-weight: 600;
+  color: #b91c1c;
+}
+
+.actionsBtn {
+  font-size: 18px;
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.refundSummary {
+  margin-bottom: 12px;
+}
+
+.refundHistory {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.refundHistoryItem {
+  font-size: 13px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--color-line, #f0f0f0);
+}
+
+.packingListWrap {
+  max-width: 760px;
+  margin: 4px 0;
+  border: 1px solid #E9E2D8;
+  border-radius: 10px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.packingList {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.packingList th,
+.packingList td {
+  text-align: left;
+  padding: 6px 10px;
+  font-size: 12px;
+  border-bottom: 1px solid var(--color-line, #f0f0f0);
+  white-space: nowrap;
+}
+
+.packingList tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.packingList th {
+  color: rgba(0, 0, 0, 0.45);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  background: #f9fafb;
+}
+
+.skuCell {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.itemThumb {
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.itemThumbPlaceholder {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+/* Order pricing + applied offer */
+.expandedRow { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.expandedRow .packingListWrap { flex: 1 1 520px; }
+.pricing { display: flex; flex-direction: column; gap: 8px; min-width: 260px; max-width: none; padding: 14px 16px; background: #fff; border: 1px solid #E9E2D8; border-radius: 10px; font-size: 13px; }
+.pricingRow { display: flex; justify-content: space-between; gap: 12px; color: #6B655E; }
+.pricingTotal { padding-top: 8px; border-top: 1px dashed #E9E2D8; font-size: 15px; font-weight: 600; color: #242321; }
+.offerCard { padding: 10px 12px; border: 1px solid #bbf7d0; background: #FAF5EE; border-radius: 8px; color: #6D4D1D; }
+.offerHead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 600; }
+.offerTitle { word-break: break-all; }
+.offerChip { margin-left: auto; padding: 1px 8px; border-radius: 999px; background: #16a34a; color: #fff; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.offerDesc { margin-top: 4px; font-size: 12px; color: #8E662F; }
+.offerLines { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; padding-top: 8px; border-top: 1px solid #bbf7d0; }
+.offerLine { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; }
+.offerLine span { display: inline-flex; align-items: center; gap: 6px; }

@@ -1,0 +1,292 @@
+.pageContainer {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(36px, 4vw, 56px);
+  background-color: #FAF8F4;
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+.termsBadge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #DFC08A;
+  background-color: rgba(167, 123, 63, 0.2);
+  border: 1px solid rgba(167, 123, 63, 0.4);
+  padding: 4px 14px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* MAIN CONTENT GRID */
+.mainGrid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 36px;
+  align-items: flex-start;
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: sticky;
+  top: 90px;
+  background: #ffffff;
+  border: 1px solid #E9E2D8;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 4px 16px -2px rgba(33, 26, 20, 0.04);
+}
+
+.sidebarTitle {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #77716A;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #FAF8F4;
+}
+
+.tocList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.tocLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #242321;
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.tocLink:hover {
+  background: #FAF8F4;
+  color: #A77B3F;
+}
+
+.tocLink.active {
+  background: rgba(167, 123, 63, 0.08);
+  color: #A77B3F;
+  font-weight: 600;
+}
+
+.bulletDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #A77B3F;
+  flex-shrink: 0;
+}
+
+/* POLICY CONTENT AREA */
+.contentArea {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.noticeCard {
+  background: rgba(167, 123, 63, 0.06);
+  border: 1px solid rgba(167, 123, 63, 0.25);
+  border-radius: 8px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.noticeIcon {
+  color: #A77B3F;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.noticeText {
+  font-size: 0.9375rem;
+  color: #242321;
+  line-height: 1.6;
+}
+
+.sectionCard {
+  background: #ffffff;
+  border: 1px solid #E9E2D8;
+  border-radius: 8px;
+  padding: 28px 32px;
+  box-shadow: 0 4px 16px -2px rgba(33, 26, 20, 0.03);
+  scroll-margin-top: 100px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #FAF8F4;
+}
+
+.sectionHeading {
+  font-family: var(--font-playfair, "Playfair Display", serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: #211A14;
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+
+.sectionParagraph {
+  font-size: 0.9375rem;
+  color: #55504A;
+  line-height: 1.7;
+  margin: 0 0 16px;
+  white-space: pre-line;
+}
+
+.itemsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.bulletItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #FAF8F4;
+  border: 1px solid #E9E2D8;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #242321;
+}
+
+/* CONTACT CARD */
+.contactCard {
+  background: linear-gradient(135deg, #FAF8F4 0%, #F5F0E6 100%);
+  border: 1px solid #E9E2D8;
+  border-radius: 8px;
+  padding: 32px;
+  margin-top: 8px;
+}
+
+.contactHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.contactTitle {
+  font-family: var(--font-playfair, "Playfair Display", serif);
+  font-size: 1.375rem;
+  font-weight: 400;
+  color: #211A14;
+  margin: 0;
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.contactMethod {
+  background: #ffffff;
+  border: 1px solid #E9E2D8;
+  border-radius: 6px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.contactMethod:hover {
+  border-color: #A77B3F;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px -2px rgba(167, 123, 63, 0.15);
+}
+
+.contactIconCircle {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  background: rgba(167, 123, 63, 0.1);
+  color: #A77B3F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contactInfoText {
+  display: flex;
+  flex-direction: column;
+}
+
+.contactLabel {
+  font-size: 0.75rem;
+  color: #77716A;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.contactValue {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #211A14;
+  margin-top: 2px;
+}
+
+.statutoryNote {
+  margin-top: 20px;
+  font-size: 0.8125rem;
+  color: #77716A;
+  font-style: italic;
+  text-align: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .mainGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .heroTitle {
+    font-size: 1.75rem;
+  }
+
+  .sectionCard {
+    padding: 22px 20px;
+  }
+
+  .itemsGrid {
+    grid-template-columns: 1fr;
+  }
+}

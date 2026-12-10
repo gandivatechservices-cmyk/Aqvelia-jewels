@@ -1,0 +1,61 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+}
+
+.stickyHeaderArea {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-xs);
+  width: 100%;
+}
+
+.main {
+  flex: 1 1 auto;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .main {
+    padding-bottom: 0;
+  }
+}
+
+/* HOME: header floats over the full-screen hero */
+.overlayHeaderArea {
+  position: sticky;
+  top: 0;
+  height: 0;
+  z-index: var(--z-sticky);
+  width: 100%;
+}
+
+.overlayHeaderInner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  transform: translateY(0);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+.overlayHeaderArea[data-header-mode="solid"] .overlayHeaderInner {
+  box-shadow: 0 6px 24px rgba(33, 26, 20, 0.1);
+}
+
+.overlayHeaderArea[data-header-mode="hidden"] .overlayHeaderInner {
+  transform: translateY(-100%);
+}

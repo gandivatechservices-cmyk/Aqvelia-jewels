@@ -1,0 +1,189 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #2B231C 0%, #161311 70%);
+  animation: backdropIn 0.3s ease both;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 5;
+  height: 42px;
+  padding: 0 22px;
+  border-radius: 9999px;
+  border: 1px solid rgba(250, 248, 244, 0.55);
+  background: transparent;
+  color: #FAF8F4;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.closeBtn:hover {
+  background: #FAF8F4;
+  color: #161311;
+  border-color: #FAF8F4;
+}
+
+.navBtn {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  width: 48px;
+  height: 48px;
+  margin-top: -24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(250, 248, 244, 0.55);
+  background: transparent;
+  color: #FAF8F4;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.prevBtn { left: 24px; }
+.nextBtn { right: 24px; }
+
+.navBtn:hover {
+  background: var(--color-primary, #A77B3F);
+  border-color: var(--color-primary, #A77B3F);
+}
+
+.prevBtn:hover { transform: translateX(-3px); }
+.nextBtn:hover { transform: translateX(3px); }
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+.swipeLayer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.enterFromRight { animation: slideFromRight 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.enterFromLeft { animation: slideFromLeft 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.enterFade { animation: imageIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+.imageWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  will-change: transform;
+}
+
+.image {
+  display: block;
+  max-width: min(78vw, 720px);
+  max-height: 72vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.counter {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  color: #FAF8F4;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  pointer-events: none;
+}
+
+@keyframes backdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideFromRight {
+  from { opacity: 0; transform: translateX(80px) scale(0.96); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes slideFromLeft {
+  from { opacity: 0; transform: translateX(-80px) scale(0.96); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes imageIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 640px) {
+  .closeBtn {
+    top: 16px;
+    right: 16px;
+    height: 38px;
+    padding: 0 18px;
+  }
+
+  .navBtn {
+    top: auto;
+    bottom: 16px;
+    margin-top: 0;
+    width: 42px;
+    height: 42px;
+  }
+
+  .prevBtn { left: 16px; }
+  .nextBtn { right: 16px; }
+
+  .image {
+    max-width: 92vw;
+    max-height: 68vh;
+  }
+
+  .counter {
+    bottom: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .enterFromRight,
+  .enterFromLeft,
+  .enterFade {
+    animation: none;
+  }
+}

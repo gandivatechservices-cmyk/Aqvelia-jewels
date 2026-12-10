@@ -1,0 +1,35 @@
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+}
+
+@media (max-width: 1024px) {
+  .wrapper {
+    width: 100%;
+  }
+
+  .wrapper > div {
+    width: 100%;
+  }
+
+  .wrapper button {
+    width: 100%;
+  }
+}
+
+/* TRANSPARENT HEADER (home page, over the hero): glass style with white text and chevron */
+:global([data-header-mode="transparent"]) .wrapper button {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  backdrop-filter: blur(6px);
+}
+
+:global([data-header-mode="transparent"]) .wrapper button:hover {
+  border-color: #dfca9e;
+}
+
+:global([data-header-mode="transparent"]) .wrapper button span {
+  color: inherit;
+}

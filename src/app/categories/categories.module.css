@@ -1,0 +1,231 @@
+/* ALL CATEGORIES & COLLECTIONS DIRECTORY STYLES */
+
+.pageContainer {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4vw, 48px);
+  padding-bottom: 80px;
+  width: 100%;
+}
+
+.mainWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+}
+
+.countBadge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #DFC08A;
+  background-color: rgba(167, 123, 63, 0.2);
+  border: 1px solid rgba(167, 123, 63, 0.4);
+  padding: 4px 14px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* SEARCH & DEPARTMENT FILTER BAR */
+.controlsBar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #ffffff;
+  border: 1px solid #EAE2D5;
+  border-radius: 12px;
+  padding: 18px 22px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.searchWrap {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  color: #A39D94;
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  height: 44px;
+  padding: 0 38px 0 42px;
+  border: 1px solid #D8CEBF;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: #242321;
+  background-color: #FAF8F4;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.searchInput:focus {
+  background-color: #ffffff;
+  border-color: #A77B3F;
+  box-shadow: 0 0 0 3px rgba(167, 123, 63, 0.12);
+}
+
+.clearSearchBtn {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #A39D94;
+  font-size: 1.15rem;
+  cursor: pointer;
+  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.clearSearchBtn:hover {
+  color: #242321;
+  background-color: #F3EFE9;
+}
+
+.departmentPills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.departmentPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  border: 1px solid #EAE0D0;
+  background: #FAF8F4;
+  color: #6B655E;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+  text-transform: capitalize;
+}
+
+.departmentPill:hover {
+  background: #F3EFE9;
+  border-color: #D8CEBF;
+  color: #242321;
+}
+
+.departmentPillActive {
+  background: #A77B3F !important;
+  border-color: #A77B3F !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(167, 123, 63, 0.25);
+}
+
+.pillBadge {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.summaryRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.summaryCount {
+  font-family: var(--font-sans, "Montserrat", sans-serif);
+  font-size: 0.84rem;
+  color: #77716A;
+  margin: 0;
+}
+
+/* RESPONSIVE CARD GRID */
+.categoryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  width: 100%;
+}
+
+/* EMPTY / ERROR STATES */
+.errorCard {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  padding: 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #991b1b;
+}
+
+.emptyState {
+  background-color: #ffffff;
+  border: 1px dashed #D8CEBF;
+  border-radius: 12px;
+  padding: 56px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #77716A;
+}
+
+.emptyStateTitle {
+  font-family: var(--font-serif, "Playfair Display", serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: #242321;
+  margin: 0;
+}
+
+.emptyStateDesc {
+  font-size: 0.875rem;
+  max-width: 420px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* RESPONSIVE BREAKPOINTS */
+@media (max-width: 1024px) {
+  .categoryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .categoryGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .pageContainer {
+    gap: 24px;
+    padding-bottom: 56px;
+  }
+
+  .controlsBar {
+    padding: 14px 16px;
+  }
+}

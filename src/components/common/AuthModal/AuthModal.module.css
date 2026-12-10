@@ -1,0 +1,190 @@
+.modal :global(.ant-modal-content) {
+  border-radius: 16px;
+  padding: clamp(24px, 5vw, 36px) clamp(18px, 5vw, 32px);
+  box-shadow: 0 24px 60px rgba(33, 26, 20, 0.22);
+  border-top: 3px solid #a77b3f;
+}
+
+.modalHeader {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.brandTitle {
+  font-family: var(--font-serif, "Playfair Display", serif);
+  font-size: 0.9rem;
+  letter-spacing: 0.28em;
+  color: #a77b3f;
+}
+
+.brandRule {
+  width: 36px;
+  height: 1px;
+  background: #d8c8ae;
+  margin: 10px auto 14px;
+}
+
+.heading {
+  margin: 0 0 6px;
+  font-family: var(--font-serif, "Playfair Display", serif);
+  font-size: clamp(1.4rem, 5vw, 1.7rem);
+  font-weight: 400;
+  color: #211a14;
+}
+
+.modalSubtitle {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #77716a;
+}
+
+.switcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 20px;
+  background: #f4efe7;
+  border-radius: 10px;
+}
+
+.switchBtn {
+  height: 38px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #77716a;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.switchBtn:hover {
+  color: #211a14;
+}
+
+.switchActive {
+  background: #fff;
+  color: #211a14;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(33, 26, 20, 0.12);
+}
+
+.alertBanner {
+  margin-bottom: 16px;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+}
+
+.form :global(.ant-form-item) {
+  margin-bottom: 16px;
+}
+
+.form :global(.ant-form-item-label > label) {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #242321;
+}
+
+.input {
+  border-radius: 10px;
+  border-color: #e4d9c8;
+  background: #fdfcfa;
+}
+
+.input:hover,
+.input:focus-within {
+  border-color: #a77b3f;
+  box-shadow: 0 0 0 3px rgba(167, 123, 63, 0.12);
+}
+
+.inputIcon {
+  color: #a39d94;
+  margin-right: 6px;
+}
+
+.forgotRow {
+  display: flex;
+  justify-content: flex-end;
+  margin: -6px 0 14px;
+  font-size: 0.8125rem;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: #a77b3f;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: #8c6631;
+  text-decoration: underline;
+}
+
+.submitBtn {
+  height: 48px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border-radius: 10px;
+  background-color: #a77b3f;
+  box-shadow: 0 6px 16px rgba(167, 123, 63, 0.28);
+}
+
+.submitBtn:hover {
+  background-color: #8c6631 !important;
+}
+
+.switchText {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: #77716a;
+}
+
+/* Info notice shown above the form (e.g. "sign in to save items") */
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #fbf6ee, #f6eddf);
+  border: 1px solid #ead9bd;
+  border-left: 3px solid #a77b3f;
+  border-radius: 10px;
+}
+
+.noticeIcon {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #e8d6b8;
+  color: #a77b3f;
+  font-size: 15px;
+}
+
+.noticeText {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #4a4136;
+}
+
+.brandLogo {
+  display: block;
+  height: clamp(64px, 16vw, 84px);
+  width: auto;
+  margin: 0 auto 12px;
+}

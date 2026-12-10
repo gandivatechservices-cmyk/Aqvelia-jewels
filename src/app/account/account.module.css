@@ -1,0 +1,299 @@
+.pageContainer {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(36px, 4vw, 56px);
+  padding-bottom: 80px;
+  width: 100%;
+}
+
+.headerRoleBadge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #DFC08A;
+  background-color: rgba(167, 123, 63, 0.2);
+  border: 1px solid rgba(167, 123, 63, 0.4);
+  padding: 4px 12px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.headerLogoutBtn {
+  background: rgba(220, 38, 38, 0.15);
+  border: 1px solid rgba(220, 38, 38, 0.4);
+  color: #ff9e9e;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.headerLogoutBtn:hover {
+  background: rgba(220, 38, 38, 0.35);
+  color: #ffffff;
+  border-color: rgba(220, 38, 38, 0.7);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: 340px 1fr;
+    align-items: start;
+  }
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.profileCard {
+  background: #ffffff;
+  border: 1px solid #E9E2D8;
+  border-radius: 8px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  box-shadow: 0 4px 16px -2px rgba(33, 26, 20, 0.03);
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(167, 123, 63, 0.12);
+  color: #A77B3F;
+  border: 1.5px solid rgba(167, 123, 63, 0.3);
+  font-family: var(--font-playfair, "Playfair Display", serif);
+  font-size: 24px;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.userName {
+  font-family: var(--font-playfair, "Playfair Display", serif);
+  font-size: 20px;
+  font-weight: 400;
+  color: #211A14;
+  margin: 0;
+}
+
+.userEmail {
+  font-size: 14px;
+  color: #77716A;
+  margin: 4px 0 0;
+}
+
+.roleBadge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: rgba(167, 123, 63, 0.1);
+  color: #A77B3F;
+  border: 1px solid rgba(167, 123, 63, 0.25);
+  padding: 4px 12px;
+  border-radius: 9999px;
+}
+
+.navMenu {
+  background: #ffffff;
+  border: 1px solid #E9E2D8;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 16px -2px rgba(33, 26, 20, 0.03);
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #242321;
+  text-decoration: none;
+  border-bottom: 1px solid #FAF8F4;
+  transition: all 0.15s ease;
+}
+
+.navItem:last-child {
+  border-bottom: none;
+}
+
+.navItem:hover {
+  background-color: #FAF8F4;
+  color: #A77B3F;
+}
+
+.navItemLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navBadge {
+  background: rgba(167, 123, 63, 0.12);
+  color: #A77B3F;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 9999px;
+}
+
+.logoutBtn {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #E9E2D8;
+  border-radius: 6px;
+  background: #FAF8F4;
+  color: #77716A;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.logoutBtn:hover {
+  background: #F0EAE1;
+  color: #211A14;
+  border-color: #C5A16B;
+}
+
+.mainSection {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #E9E2D8;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 4px 16px -2px rgba(33, 26, 20, 0.03);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #FAF8F4;
+}
+
+.cardTitle {
+  font-family: var(--font-playfair, "Playfair Display", serif);
+  font-size: 19px;
+  font-weight: 400;
+  color: #211A14;
+  margin: 0;
+}
+
+.cardLink {
+  font-size: 14px;
+  font-weight: 600;
+  color: #A77B3F;
+  text-decoration: none;
+}
+
+.cardLink:hover {
+  color: #C5A16B;
+  text-decoration: underline;
+}
+
+.orderList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.orderItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  background: #FAF8F4;
+  border: 1px solid #E9E2D8;
+  border-radius: 6px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.orderMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.orderId {
+  font-size: 15px;
+  font-weight: 600;
+  color: #211A14;
+}
+
+.orderDate {
+  font-size: 13px;
+  color: #77716A;
+}
+
+.orderRight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.orderPrice {
+  font-size: 15px;
+  font-weight: 600;
+  color: #A77B3F;
+}
+
+.statusBadge {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1px solid #E9E2D8;
+  color: #242321;
+}
+
+.trackLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: #A77B3F;
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.trackLink:hover {
+  background: #936830;
+}

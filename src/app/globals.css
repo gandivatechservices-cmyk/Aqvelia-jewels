@@ -1,0 +1,453 @@
+@import url('https://fonts.googleapis.com/css2?family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+  /* =========================================================
+     AQVELIA DESIGN TOKENS - LUXURY JEWELRY COLOR PALETTE
+     ========================================================= */
+  --color-primary: #A77B3F;
+  /* Antique Gold (primary CTA, active links, accents) */
+  --color-primary-hover: #8E662F;
+  /* Deep warm antique gold */
+  --color-primary-dark: #6D4D1D;
+  /* Deepest antique gold */
+  --color-primary-soft: #FBF8F2;
+  /* Warm champagne tint for soft surfaces */
+  --color-primary-subtle: #F5EFE3;
+  /* Subtle gold tint background */
+
+  --color-gold-secondary: #C5A16B;
+  /* Radiant secondary gold */
+  --color-gold-light: #DFCA9E;
+  /* Soft champagne shimmer */
+
+  --color-accent: #A77B3F;
+  /* Antique gold accent */
+  --color-accent-soft: #FAF4E9;
+  /* Soft gold accent tint */
+
+  --color-danger: #C0392B;
+  /* Ruby red for discount badges and alerts */
+  --color-danger-hover: #962D22;
+  /* Darker ruby red */
+  --color-danger-soft: #FDF2F2;
+  /* Soft ruby tint */
+
+  --color-warning-soft: #FEF9E7;
+  /* Warm cream/yellow */
+  --color-warning: #D4A017;
+  /* Warm amber gold */
+
+  --color-peach-soft: #FAF3E8;
+  /* Soft champagne peach */
+  --color-blue-soft: #F2F5F8;
+  /* Soft platinum tint */
+
+  --color-ink: #242321;
+  /* Deep charcoal primary text */
+  --color-ink-light: #4A4641;
+  /* Secondary dark charcoal */
+  --color-muted: #77716A;
+  /* Warm gray secondary text */
+  --color-subtle: #A39D94;
+  /* Warm light gray tertiary text */
+  --color-line: #E9E2D8;
+  /* Soft champagne gray border */
+  --color-line-dark: #D8CEBF;
+  /* Medium champagne border */
+
+  --color-surface: #FFFFFF;
+  /* Main content background */
+  --color-bg: #FAF8F4;
+  /* Warm ivory page background */
+  --color-bg-subtle: #F3EFE9;
+  /* Neutral warm gray subtle background */
+
+  /* Dark promotional & footer section palette */
+  --color-dark-bg: #211A14;
+  /* Deep brown / near-black */
+  --color-dark-surface: #2B231C;
+  --color-dark-border: #3D332A;
+  --color-dark-text: #F5EFEB;
+  --color-dark-muted: #BDB4A8;
+
+  /* Legacy variable mappings for backward compatibility */
+  --background: var(--color-bg);
+  --foreground: var(--color-ink);
+  --primary: var(--color-primary);
+  --primary-dark: var(--color-primary-hover);
+  --muted: var(--color-muted);
+  --border: var(--color-line);
+  --danger: var(--color-danger);
+  --success: var(--color-primary);
+  --surface: var(--color-surface);
+
+  /* =========================================================
+     BORDER RADIUS SCALE (Refined luxury aesthetic)
+     ========================================================= */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-pill: 9999px;
+  --radius-full: 9999px;
+
+  /* =========================================================
+     SHADOW & ELEVATION SCALE
+     ========================================================= */
+  --shadow-sm: 0 1px 3px 0 rgba(36, 35, 33, 0.04);
+  --shadow-card: 0 2px 8px 0 rgba(36, 35, 33, 0.04), 0 1px 2px 0 rgba(36, 35, 33, 0.02);
+  --shadow-card-hover: 0 12px 32px -4px rgba(167, 123, 63, 0.14), 0 4px 12px -2px rgba(36, 35, 33, 0.04);
+  --shadow-raised: 0 12px 30px -4px rgba(36, 35, 33, 0.08);
+  --shadow-overlay: 0 20px 48px -6px rgba(33, 26, 20, 0.28);
+  --shadow-drawer: -4px 0 24px rgba(33, 26, 20, 0.16);
+
+  /* =========================================================
+     SPACING & FLUID SECTION / CONTAINER
+     ========================================================= */
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 40px;
+  --space-10: 48px;
+  --space-11: 56px;
+  --space-12: 64px;
+  --space-14: 80px;
+  --space-16: 96px;
+
+  --space-section: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+  --space-card: clamp(1rem, 0.8rem + 1vw, 1.5rem);
+  --container-max: 1320px;
+  --container: 100%;
+  --container-narrow: 960px;
+
+  /* =========================================================
+     FLUID TYPOGRAPHY SCALE (Philosopher font system)
+     ========================================================= */
+  --font-philosopher: 'Philosopher', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-philosopher), 'Philosopher', Georgia, serif;
+  --font-sans: var(--font-philosopher), 'Philosopher', sans-serif;
+  --font-display: var(--font-philosopher), 'Philosopher', serif;
+  --font-playfair: var(--font-philosopher), 'Philosopher', serif;
+
+  --fs-2xs: 0.6875rem;
+  /* 11px */
+  --fs-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  /* 12-13px */
+  --fs-sm: clamp(0.875rem, 0.84rem + 0.2vw, 0.9375rem);
+  /* 14-15px */
+  --fs-base: clamp(1rem, 0.96rem + 0.25vw, 1.0625rem);
+  /* 16-17px */
+  --fs-md: clamp(1.125rem, 1.05rem + 0.4vw, 1.25rem);
+  /* 18-20px */
+  --fs-lg: clamp(1.25rem, 1.15rem + 0.55vw, 1.5rem);
+  /* 20-24px */
+  --fs-xl: clamp(1.5rem, 1.35rem + 0.8vw, 1.875rem);
+  /* 24-30px */
+  --fs-2xl: clamp(1.75rem, 1.5rem + 1.3vw, 2.25rem);
+  /* 28-36px */
+  --fs-3xl: clamp(2rem, 1.65rem + 1.8vw, 2.75rem);
+  /* 32-44px */
+  --fs-hero: clamp(2.25rem, 1.6rem + 3.2vw, 3.5rem);
+  /* 36-56px */
+
+  --lh-tight: 1.15;
+  --lh-snug: 1.3;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.65;
+
+  --fw-normal: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 600;
+  --fw-extrabold: 600;
+
+  /* =========================================================
+     Z-INDEX SCALE
+     ========================================================= */
+  --z-base: 1;
+  --z-sticky: 100;
+  --z-fixed: 100;
+  --z-dropdown: 200;
+  --z-overlay: 300;
+  --z-drawer: 400;
+  --z-modal: 500;
+  --z-toast: 600;
+  --z-tooltip: 700;
+
+  /* =========================================================
+     FOCUS RING & TRANSITIONS
+     ========================================================= */
+  --focus-ring: 0 0 0 3px rgba(167, 123, 63, 0.25);
+  --focus-ring-danger: 0 0 0 3px rgba(192, 57, 43, 0.25);
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 300ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* =========================================================
+     SAFE AREA INSET HELPERS (Mobile)
+     ========================================================= */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+/* =========================================================
+   MODERN CSS RESET
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  font-family: var(--font-philosopher), 'Philosopher', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  min-height: 100%;
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+  font-family: var(--font-philosopher), 'Philosopher', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Ensure 100% text coverage across all HTML tags */
+h1, h2, h3, h4, h5, h6,
+p, span, a, label, li, td, th,
+input, button, textarea, select, optgroup,
+b, strong, em, i, small, sub, sup, caption, figcaption {
+  font-family: var(--font-philosopher), 'Philosopher', sans-serif;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  font-family: var(--font-philosopher), 'Philosopher', sans-serif;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* Accessibility Focus Visible */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Scrollbar styling */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-dark, #D8CEBF) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-line-dark, #D8CEBF);
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-subtle, #A39D94);
+}
+
+/* Utility layout container */
+.atlas-container {
+  width: 100%;
+  max-width: var(--container-max, 1280px);
+  margin-inline: auto;
+  padding-inline: 16px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .atlas-container {
+    padding-inline: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .atlas-container {
+    padding-inline: 24px;
+  }
+}
+
+/* Base keyframe animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes drawerSlideInRight {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawerSlideInBottom {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pageLoading {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background-color: var(--color-bg, #f8faf8);
+  padding: var(--space-6, 24px);
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   ANT DESIGN 100% PHILOSOPHER FONT ENFORCEMENT
+   ========================================================= */
+.ant-typography,
+.ant-btn,
+.ant-input,
+.ant-select,
+.ant-table,
+.ant-menu,
+.ant-modal,
+.ant-drawer,
+.ant-card,
+.ant-tabs,
+.ant-dropdown,
+.ant-form,
+.ant-badge,
+.ant-tag,
+.ant-pagination,
+.ant-breadcrumb,
+.ant-notification,
+.ant-message,
+.ant-popover,
+.ant-tooltip,
+.ant-picker,
+.ant-segmented,
+.ant-radio,
+.ant-checkbox {
+  font-family: var(--font-philosopher), 'Philosopher', sans-serif !important;
+}
+/* Splash screen is skipped once it has been shown in this session */
+html[data-splash="seen"] .orniva-splash {
+  display: none !important;
+}
+
+/* Brand logo follows the header colour: cream lettering while the header sits transparent over a dark hero. */
+[data-header-mode="transparent"] .orniva-logo-dark {
+  display: none !important;
+}
+[data-header-mode="transparent"] .orniva-logo-light {
+  display: block !important;
+}

@@ -1,0 +1,375 @@
+.homeContainer {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 5vw, 64px);
+  padding: 0 0 clamp(40px, 5vw, 64px);
+  width: 100%;
+}
+
+/* SECTION HEADINGS */
+.sectionHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: clamp(14px, 2vw, 20px);
+  gap: var(--space-4);
+}
+
+.sectionTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sectionTitle {
+  font-family: var(--font-serif, "Playfair Display", serif);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 400;
+  color: #242321;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.sectionTitleBold {
+  font-weight: 700;
+}
+
+.sectionSubtitle {
+  font-family: var(--font-sans, "Montserrat", sans-serif);
+  font-size: 0.8rem;
+  color: #77716A;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.viewAllLink {
+  font-family: var(--font-sans, "Montserrat", sans-serif);
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #4A4641;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.viewAllLink svg {
+  transition: transform 0.2s ease;
+}
+
+.viewAllLink:hover {
+  color: #A77B3F;
+}
+
+.viewAllLink:hover svg {
+  transform: translateX(3px);
+}
+
+/* CATEGORY TABS FOR FEATURED COLLECTIONS (underline tabs) */
+
+
+
+
+
+/* PRODUCT GRID */
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(14px, 1.8vw, 22px);
+  width: 100%;
+}
+
+/* DUAL EDITORIAL PROMOTIONAL CARDS */
+.editorialPromoGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(14px, 2vw, 22px);
+  width: 100%;
+}
+
+.editorialCard {
+  position: relative;
+  height: clamp(200px, 18vw, 250px);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.editorialImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorialCard:hover .editorialImage {
+  transform: scale(1.04);
+}
+
+.editorialCardOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(20, 14, 9, 0.88) 0%, rgba(26, 19, 12, 0.6) 45%, rgba(26, 19, 12, 0.05) 100%);
+  z-index: 1;
+}
+
+.editorialCardBody {
+  position: relative;
+  z-index: 2;
+  padding: clamp(22px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 60%;
+}
+
+.editorialCardTitle {
+  font-family: var(--font-serif, "Playfair Display", serif);
+  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+  font-weight: 400;
+  color: #FAF8F4;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.editorialCardText {
+  font-family: var(--font-serif, "Playfair Display", serif);
+  font-size: 0.95rem;
+  color: #E9E2D8;
+  margin: 4px 0 18px;
+}
+
+.editorialCardCta {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 18px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #ffffff;
+  background: #A77B3F;
+  border-radius: 3px;
+  transition: background-color 0.2s ease;
+}
+
+.editorialCard:hover .editorialCardCta {
+  background: #8E662F;
+}
+
+/* CUSTOMER TESTIMONIALS */
+.testimonialsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 2vw, 22px);
+  width: 100%;
+}
+
+.testimonialCard {
+  background: #ffffff;
+  border: 1px solid #EFE9E0;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.testimonialCard:hover {
+  box-shadow: 0 10px 24px rgba(33, 26, 20, 0.06);
+  border-color: #E2D3BC;
+}
+
+.testimonialBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(18px, 2vw, 24px);
+}
+
+.starsRow {
+  display: flex;
+  gap: 2px;
+  color: #C5A16B;
+}
+
+.testimonialQuote {
+  font-size: 0.88rem;
+  color: #4A4641;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.testimonialAuthor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.testimonialProductLink {
+  align-self: flex-start;
+  color: #A77B3F;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.testimonialProductLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.authorAvatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #F5EFE3;
+  color: #A77B3F;
+  font-family: var(--font-serif, "Playfair Display", serif);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.authorDetails {
+  display: flex;
+  flex-direction: column;
+}
+
+.authorName {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #242321;
+}
+
+.authorLocation {
+  font-size: 0.72rem;
+  color: #77716A;
+}
+
+/* LUXURY TRUST BANNER ("Luxury. Trust. Forever.") */
+.luxuryTrustBanner {
+  position: relative;
+  background: #1C1611;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.luxuryTrustHero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(180px, 16vw, 230px);
+}
+
+.luxuryTrustText {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: clamp(28px, 4vw, 48px);
+}
+
+.luxuryTrustTitle {
+  font-family: var(--font-serif, "Playfair Display", serif);
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 400;
+  color: #FAF8F4;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.luxuryTrustCta {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 22px;
+  color: #FAF8F4;
+  border: 1px solid rgba(250, 248, 244, 0.75);
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 400;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.luxuryTrustCta:hover {
+  background: #FAF8F4;
+  color: #242321;
+}
+
+.luxuryTrustImageWrapper {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 60%;
+}
+
+.luxuryTrustImageWrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, #1C1611 0%, rgba(28, 22, 17, 0.4) 35%, rgba(28, 22, 17, 0) 70%);
+}
+
+.luxuryTrustImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 72%;
+}
+
+/* RESPONSIVENESS */
+@media (max-width: 992px) {
+  .productGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .editorialPromoGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonialsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .productGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .editorialCardBody {
+    max-width: 75%;
+  }
+
+  .luxuryTrustImageWrapper {
+    width: 100%;
+    opacity: 0.45;
+  }
+
+  .luxuryTrustImg {
+    object-position: 70% 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .productGrid {
+    gap: 8px;
+  }
+}
