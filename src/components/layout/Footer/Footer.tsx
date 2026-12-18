@@ -15,6 +15,8 @@ import {
   TagIcon,
   CheckIcon,
 } from "../../icons";
+import { PaymentMethods } from "../../common/PaymentMethods";
+import { DeveloperCredit } from "../../common/DeveloperCredit";
 import { useAuth } from "hooks";
 import { RING_SIZE_ROUTE } from "constants/ringSize";
 import { NECKLACE_LENGTH_ROUTE } from "constants/necklaceLength";
@@ -298,8 +300,8 @@ export function Footer({ className = "" }: { className?: string }) {
                 </div>
                 <div className={styles.contactItem}>
                   <span className={styles.contactLabel}>Email:</span>
-                  <a href="mailto:support@ornivajewels.com" className={styles.contactLink}>
-                    Support@ornivajewels.com
+                  <a href="mailto:support@aqveliajewels.com" className={styles.contactLink}>
+                    support@aqveliajewels.com
                   </a>
                 </div>
                 <div className={styles.contactItem}>
@@ -324,12 +326,7 @@ export function Footer({ className = "" }: { className?: string }) {
               &copy; 2025 AQVELIA. All Rights Reserved.
             </p>
 
-            <div className={styles.paymentMethods}>
-              <span className={styles.payBadge}>VISA</span>
-              <span className={styles.payBadge}>MasterCard</span>
-              <span className={styles.payBadge}>UPI</span>
-              <span className={styles.payBadge}>RuPay</span>
-            </div>
+            <PaymentMethods className={styles.paymentMethods} />
 
             <div className={styles.legalLinks}>
               <Link href="/refund-policy" className={styles.legalLink}>
@@ -340,6 +337,11 @@ export function Footer({ className = "" }: { className?: string }) {
                 Terms & Conditions
               </Link>
             </div>
+          </div>
+
+          {/* Who built and looks after the website */}
+          <div className={styles.creditRow}>
+            <DeveloperCredit />
           </div>
         </Container>
       </div>

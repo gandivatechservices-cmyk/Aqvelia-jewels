@@ -1,0 +1,87 @@
+.richText {
+  max-width: 800px;
+  color: #4A4641;
+  overflow-wrap: anywhere;
+}
+
+/* Plain text: keep the writer's line breaks */
+.plain {
+  white-space: pre-line;
+}
+
+.richText > :first-child {
+  margin-top: 0;
+}
+
+.richText > :last-child {
+  margin-bottom: 0;
+}
+
+.richText p {
+  margin: 0 0 14px;
+}
+
+.richText h2,
+.richText h3,
+.richText h4,
+.richText h5,
+.richText h6 {
+  margin: 24px 0 8px;
+  font-family: var(--font-serif, serif);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--color-ink, #242321);
+}
+
+.richText h2 { font-size: 1.4rem; }
+.richText h3 { font-size: 1.2rem; }
+.richText h4,
+.richText h5,
+.richText h6 { font-size: 1.05rem; }
+
+.richText ul,
+.richText ol {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+
+.richText ul { list-style: disc; }
+.richText ol { list-style: decimal; }
+
+.richText li {
+  margin-bottom: 6px;
+  padding-left: 2px;
+}
+
+.richText li::marker {
+  color: var(--color-primary, #A77B3F);
+}
+
+.richText strong,
+.richText b {
+  font-weight: 700;
+  color: var(--color-ink, #242321);
+}
+
+.richText a {
+  color: var(--color-primary, #A77B3F);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.richText a:hover {
+  color: var(--color-primary-dark, #6D4D1D);
+}
+
+.richText blockquote {
+  margin: 0 0 14px;
+  padding: 4px 0 4px 16px;
+  border-left: 3px solid var(--color-primary, #A77B3F);
+  font-style: italic;
+}
+
+.richText hr {
+  margin: 20px 0;
+  border: 0;
+  border-top: 1px solid var(--color-line, #E9E2D8);
+}

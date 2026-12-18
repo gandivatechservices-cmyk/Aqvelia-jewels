@@ -6,6 +6,15 @@
   width: 100%;
 }
 
+/* Sections after the full-width banner: same spacing as .homeContainer, plus the gap above */
+.homeContainerAfter {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 5vw, 64px);
+  padding: clamp(40px, 5vw, 64px) 0;
+  width: 100%;
+}
+
 /* SECTION HEADINGS */
 .sectionHeader {
   display: flex;
@@ -79,87 +88,6 @@
   grid-template-columns: repeat(4, 1fr);
   gap: clamp(14px, 1.8vw, 22px);
   width: 100%;
-}
-
-/* DUAL EDITORIAL PROMOTIONAL CARDS */
-.editorialPromoGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(14px, 2vw, 22px);
-  width: 100%;
-}
-
-.editorialCard {
-  position: relative;
-  height: clamp(200px, 18vw, 250px);
-  border-radius: 6px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-}
-
-.editorialImage {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.editorialCard:hover .editorialImage {
-  transform: scale(1.04);
-}
-
-.editorialCardOverlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(20, 14, 9, 0.88) 0%, rgba(26, 19, 12, 0.6) 45%, rgba(26, 19, 12, 0.05) 100%);
-  z-index: 1;
-}
-
-.editorialCardBody {
-  position: relative;
-  z-index: 2;
-  padding: clamp(22px, 3vw, 36px);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  max-width: 60%;
-}
-
-.editorialCardTitle {
-  font-family: var(--font-serif, "Playfair Display", serif);
-  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
-  font-weight: 400;
-  color: #FAF8F4;
-  margin: 0;
-  line-height: 1.2;
-}
-
-.editorialCardText {
-  font-family: var(--font-serif, "Playfair Display", serif);
-  font-size: 0.95rem;
-  color: #E9E2D8;
-  margin: 4px 0 18px;
-}
-
-.editorialCardCta {
-  display: inline-flex;
-  align-items: center;
-  height: 34px;
-  padding: 0 18px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: #ffffff;
-  background: #A77B3F;
-  border-radius: 3px;
-  transition: background-color 0.2s ease;
-}
-
-.editorialCard:hover .editorialCardCta {
-  background: #8E662F;
 }
 
 /* CUSTOMER TESTIMONIALS */
@@ -339,10 +267,6 @@
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .editorialPromoGrid {
-    grid-template-columns: 1fr;
-  }
-
   .testimonialsGrid {
     grid-template-columns: 1fr;
   }
@@ -352,10 +276,6 @@
   .productGrid {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
-  }
-
-  .editorialCardBody {
-    max-width: 75%;
   }
 
   .luxuryTrustImageWrapper {

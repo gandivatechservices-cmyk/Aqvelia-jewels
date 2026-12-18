@@ -39,10 +39,18 @@ export function Tabs({
   }, [updateEdges, items.length]);
 
   // Keep the chosen tab visible (centered) when it changes.
+  // Only the tab strip scrolls (never the page), and only when the chosen tab changes: pages often pass a new
+  // `items` array on every render, and scrolling the page each time made it jump while the shopper did
+  // something unrelated (like swiping the product images).
   useEffect(() => {
-    const idx = items.findIndex((item) => item.key === currentKey);
-    tabRefs.current[idx]?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-  }, [currentKey, items]);
+    const list = listRef.current;
+    const tab = list?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
+    if (!list || !tab) return;
+    const listBox = list.getBoundingClientRect();
+    const tabBox = tab.getBoundingClientRect();
+    const left = list.scrollLeft + (tabBox.left - listBox.left) - (listBox.width - tabBox.width) / 2;
+    list.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+  }, [currentKey]);
 
   const handleTabClick = (key: string, disabled?: boolean) => {
     if (disabled) return;

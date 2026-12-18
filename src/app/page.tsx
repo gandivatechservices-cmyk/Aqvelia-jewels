@@ -7,6 +7,8 @@ import { Container } from "../components/layout/Container";
 import {
   HeroBanner,
   VideoBanner,
+  FeatureBanner,
+  SplitFeature,
   ServiceBenefits,
 } from "../components/common";
 import { CollectionShowcase } from "../components/category";
@@ -112,41 +114,56 @@ export default function HomePage() {
             onToggleWishlist={(product) => toggleWishlist(product._id, product)}
           />
 
+        </div>
+      </Container>
+
+      {/* CERTIFIED DIAMONDS: full-width split section, outside the page container so the picture runs edge to edge */}
+      <SplitFeature
+        eyebrow="Certified Brilliance"
+        title={
+          <>
+            Certified.
+            <br />
+            Selected with confidence.
+          </>
+        }
+        description="Every diamond is independently graded for cut, colour, clarity and carat weight, so every detail is clear before you choose."
+        details={[
+          { label: "Cut", text: "How well the stone returns light. It decides the sparkle." },
+          { label: "Colour", text: "Graded on a scale from D (colourless) to Z." },
+          { label: "Clarity", text: "How free the stone is of marks, from flawless to included." },
+          { label: "Carat", text: "The weight of the diamond, listed to two decimals." },
+        ]}
+        imageSrc={IMAGES.jewelry.categories.rings}
+        imageAlt="Certified round diamond solitaire ring in yellow gold"
+        imagePosition="40% 55%"
+        ctaText="Ask about certification"
+        ctaHref="/contact"
+      />
+
+      <Container>
+        <div className={styles.homeContainerAfter}>
           {/* DIAMONDS: shop by stone shape, for each diamond type */}
           <ShopDiamondsByShape />
+        </div>
+      </Container>
 
-          {/* 6. DUAL EDITORIAL PROMOTIONAL CARDS */}
-          <section className={styles.editorialPromoGrid} aria-label="Featured Promotions">
-            <Link href="/products" className={styles.editorialCard}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={IMAGES.jewelry.designerPromo}
-                alt="Designer Jewellery for every occasion"
-                className={styles.editorialImage}
-              />
-              <div className={styles.editorialCardOverlay} />
-              <div className={styles.editorialCardBody}>
-                <h3 className={styles.editorialCardTitle}>Designer Jewellery</h3>
-                <p className={styles.editorialCardText}>For Every Occasion</p>
-                <span className={styles.editorialCardCta}>Shop Now</span>
-              </div>
-            </Link>
+      {/* 6. CUSTOM JEWELLERY: full-width banner, outside the page container so the picture runs edge to edge */}
+      <FeatureBanner
+        eyebrow="Bespoke Atelier"
+        title="Custom Jewellery"
+        subtitle="Bring Your Dream to Life"
+        description="Tell us what you imagine. Our master artisans sketch, cast and set it by hand, made only for you."
+        points={["Free design consultation", "Choose your metal and stones", "Handcrafted and insured delivery"]}
+        imageSrc={IMAGES.jewelry.customPromo}
+        imageAlt="Jeweller holding a handmade diamond solitaire ring at the workbench"
+        imagePosition="60% 45%"
+        ctaText="Get Started"
+        ctaHref="/custom-jewellery"
+      />
 
-            <Link href="/custom-jewellery" className={styles.editorialCard}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={IMAGES.jewelry.customPromo}
-                alt="Custom Jewellery bring your dream to life"
-                className={styles.editorialImage}
-              />
-              <div className={styles.editorialCardOverlay} />
-              <div className={styles.editorialCardBody}>
-                <h3 className={styles.editorialCardTitle}>Custom Jewellery</h3>
-                <p className={styles.editorialCardText}>Bring Your Dream to Life</p>
-                <span className={styles.editorialCardCta}>Get Started</span>
-              </div>
-            </Link>
-          </section>
+      <Container>
+        <div className={styles.homeContainerAfter}>
 
           {/* 7. CUSTOMER TESTIMONIALS: real reviews with their photos; left out until the store has some */}
           {reviews && reviews.length > 0 && (

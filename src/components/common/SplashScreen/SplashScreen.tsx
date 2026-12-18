@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { homeCategories } from "utility/homeData";
-import { BRAND_LOGO_LIGHT_SRC } from "components/icons";
+import { BRAND_LOGO_ALT, BRAND_LOGO_LIGHT_SRC } from "components/icons";
 import styles from "./SplashScreen.module.css";
 
 const SEEN_KEY = "orniva-splash";
@@ -84,36 +84,14 @@ export function SplashScreen({ brand = "Aqvelia", tagline = "Timeless Elegance" 
       aria-live="polite"
       aria-label={`${brand} is loading`}
     >
-      <span className={`${styles.curtain} ${styles.curtainTop}`} aria-hidden="true" />
-      <span className={`${styles.curtain} ${styles.curtainBottom}`} aria-hidden="true" />
-
-      <div className={styles.glow} aria-hidden="true" />
-      {Array.from({ length: 14 }).map((_, i) => (
-        <span
-          key={i}
-          className={styles.dust}
-          style={{
-            left: `${(i * 37 + 8) % 100}%`,
-            top: `${(i * 53 + 12) % 100}%`,
-            animationDelay: `${(i % 7) * 0.45}s`,
-            animationDuration: `${3 + (i % 4)}s`,
-          }}
-          aria-hidden="true"
-        />
-      ))}
-
       <div className={styles.center}>
-        <div className={styles.logoWrap}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={BRAND_LOGO_LIGHT_SRC} alt={brand} className={styles.logo} />
-          <span className={`${styles.spark} ${styles.spark1}`} aria-hidden="true" />
-          <span className={`${styles.spark} ${styles.spark2}`} aria-hidden="true" />
-          <span className={`${styles.spark} ${styles.spark3}`} aria-hidden="true" />
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={BRAND_LOGO_LIGHT_SRC} alt={BRAND_LOGO_ALT} className={styles.logo} />
+
         <p className={styles.tagline}>{tagline}</p>
 
         <div className={styles.bar} aria-hidden="true">
-          <span className={styles.barFill} style={{ width: `${Math.max(progress, 8)}%` }} />
+          <span className={styles.barFill} style={{ width: `${Math.max(progress, 12)}%` }} />
         </div>
       </div>
     </div>

@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Alert, App, Avatar, Button, Card, Col, DatePicker, Drawer, Empty, Flex, Input, InputNumber, List, Progress, Row, Segmented, Space, Statistic, Table, Tag, Typography } from "antd";
+import { Alert, App, Avatar, Button, Card, Col, DatePicker, Drawer, Empty, Flex, Input, InputNumber, Progress, Row, Segmented, Space, Statistic, Table, Tag, Typography } from "antd";
+import { AdminList } from "components/admin/AdminList";
 import type { ColumnsType } from "antd/es/table";
 import {
   AppstoreAddOutlined,
@@ -513,13 +514,13 @@ export default function AdminDashboardPage() {
                 {inventoryAlerts.length === 0 ? (
                   <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="All products have healthy stock" />
                 ) : (
-                  <List
+                  <AdminList
                     size="small"
                     dataSource={inventoryAlerts.slice(0, 5)}
                     renderItem={(alert) => (
-                      <List.Item extra={alert.isOut ? <Tag color="error">Out of stock</Tag> : <Tag color="warning">{alert.stock} left</Tag>}>
-                        <List.Item.Meta title={alert.name} description={`SKU: ${alert.sku}`} />
-                      </List.Item>
+                      <AdminList.Item extra={alert.isOut ? <Tag color="error">Out of stock</Tag> : <Tag color="warning">{alert.stock} left</Tag>}>
+                        <AdminList.Item.Meta title={alert.name} description={`SKU: ${alert.sku}`} />
+                      </AdminList.Item>
                     )}
                   />
                 )}
@@ -530,13 +531,13 @@ export default function AdminDashboardPage() {
                 {topProducts.length === 0 ? (
                   <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="No sales yet" />
                 ) : (
-                  <List
+                  <AdminList
                     size="small"
                     dataSource={topProducts}
                     renderItem={(p, index) => (
-                      <List.Item extra={<Typography.Text strong>{formatPrice(p.revenue, currency)}</Typography.Text>}>
-                        <List.Item.Meta avatar={<Tag color="purple">#{index + 1}</Tag>} title={p.name} description={`${p.qty} sold`} />
-                      </List.Item>
+                      <AdminList.Item extra={<Typography.Text strong>{formatPrice(p.revenue, currency)}</Typography.Text>}>
+                        <AdminList.Item.Meta avatar={<Tag color="purple">#{index + 1}</Tag>} title={p.name} description={`${p.qty} sold`} />
+                      </AdminList.Item>
                     )}
                   />
                 )}

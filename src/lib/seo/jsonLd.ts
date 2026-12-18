@@ -1,5 +1,5 @@
 import type { Category, Product } from "utility/services/catalog";
-import { LOGO_PATH, SITE_NAME, SITE_URL, absoluteUrl, toSnippet } from "./config";
+import { LOGO_PATH, LOGO_SIZE, SITE_NAME, SITE_URL, absoluteUrl, toSnippet } from "./config";
 
 export function organizationJsonLd() {
   return {
@@ -10,13 +10,13 @@ export function organizationJsonLd() {
         "@id": `${SITE_URL}/#organization`,
         name: SITE_NAME,
         url: SITE_URL,
-        logo: { "@type": "ImageObject", url: `${SITE_URL}${LOGO_PATH}`, width: 512, height: 512 },
+        logo: { "@type": "ImageObject", url: `${SITE_URL}${LOGO_PATH}`, width: LOGO_SIZE, height: LOGO_SIZE },
         image: `${SITE_URL}${LOGO_PATH}`,
-        email: "support@ornivajewels.com",
+        email: "support@aqveliajewels.com",
         contactPoint: {
           "@type": "ContactPoint",
           contactType: "customer support",
-          email: "support@ornivajewels.com",
+          email: "support@aqveliajewels.com",
           url: `${SITE_URL}/contact`,
         },
       },

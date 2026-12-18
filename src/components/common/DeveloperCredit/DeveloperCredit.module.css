@@ -1,0 +1,16 @@
+/* Same look as the "© … All Rights Reserved." line in the footer */
+.credit {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #A39D94;
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.link:hover {
+  color: #C5A16B;
+}

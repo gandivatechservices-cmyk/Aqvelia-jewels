@@ -7,6 +7,9 @@ export type BreadcrumbItem = {
 
 export type BreadcrumbProps = {
   items: BreadcrumbItem[];
+  /** Shown between items. Defaults to "/". */
   separator?: ReactNode;
+  /** "light" for dark backgrounds. */
+  tone?: "default" | "light";
   className?: string;
 };

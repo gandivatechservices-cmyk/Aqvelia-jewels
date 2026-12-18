@@ -111,9 +111,10 @@ export default function AllCategoriesPage() {
             ) : undefined
           }
           ariaLabel="All Collections"
+          cta={{ label: "Explore the collections ↓", href: "#hero-content" }}
         />
 
-        <Container>
+        <Container id="hero-content" data-hero-target>
           <main className={styles.mainWrapper}>
             {/* ERROR ALERT IF OCCURRED */}
             {error && (

@@ -19,7 +19,7 @@ import {
   toggleWishlistThunk,
   optimisticToggle,
 } from "store";
-import { BRAND_LOGO_SRC } from "components/icons";
+import { BRAND_LOGO_ALT, BRAND_LOGO_SRC } from "components/icons";
 import styles from "./AuthModal.module.css";
 
 type AuthTab = "login" | "register";
@@ -214,7 +214,7 @@ export function AuthModal() {
     >
       <div className={styles.modalHeader}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={BRAND_LOGO_SRC} alt="AQVELIA" className={styles.brandLogo} />
+        <img src={BRAND_LOGO_SRC} alt={BRAND_LOGO_ALT} className={styles.brandLogo} />
         <h2 className={styles.heading}>{config.heading}</h2>
         <p className={styles.modalSubtitle}>{config.subtitle}</p>
       </div>

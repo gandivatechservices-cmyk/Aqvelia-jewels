@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import type { Catalog, Category, Product } from "utility/services/catalog";
-import { SITE_NAME, toSnippet } from "./config";
+import { OG_IMAGE_HEIGHT, OG_IMAGE_PATH, OG_IMAGE_WIDTH, SITE_NAME, toSnippet } from "./config";
+
+/** Share picture used when a page has no photo of its own, so shared links always show the brand logo. */
+const FALLBACK_OG_IMAGE = { url: OG_IMAGE_PATH, width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT, alt: `${SITE_NAME} Jewels logo` };
 import { STATIC_PAGES, type StaticPageKey } from "./routes";
 
 export const NOT_FOUND_METADATA = (title: string): Metadata => ({
@@ -30,13 +33,13 @@ export function productMetadata(product: Product): Metadata {
       title: `${title} | ${SITE_NAME}`,
       description,
       url: path,
-      ...(image ? { images: [{ url: image, alt: product.name }] } : {}),
+      images: image ? [{ url: image, alt: product.name }] : [FALLBACK_OG_IMAGE],
     },
     twitter: {
-      card: image ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title: `${title} | ${SITE_NAME}`,
       description,
-      ...(image ? { images: [image] } : {}),
+      images: [image ?? OG_IMAGE_PATH],
     },
   };
 }
@@ -55,7 +58,7 @@ export function catalogMetadata(catalog: Catalog): Metadata {
       title: `${catalog.name} | ${SITE_NAME}`,
       description,
       url: path,
-      ...(catalog.imageUrl ? { images: [{ url: catalog.imageUrl, alt: catalog.name }] } : {}),
+      images: catalog.imageUrl ? [{ url: catalog.imageUrl, alt: catalog.name }] : [FALLBACK_OG_IMAGE],
     },
   };
 }
@@ -79,7 +82,7 @@ export function categoryMetadata(category: Category): Metadata {
       title: `${category.name} | ${SITE_NAME}`,
       description,
       url: path,
-      ...(category.imageUrl ? { images: [{ url: category.imageUrl, alt: category.name }] } : {}),
+      images: category.imageUrl ? [{ url: category.imageUrl, alt: category.name }] : [FALLBACK_OG_IMAGE],
     },
   };
 }

@@ -451,3 +451,8 @@ html[data-splash="seen"] .orniva-splash {
 [data-header-mode="transparent"] .orniva-logo-light {
   display: block !important;
 }
+
+/* Target of a hero "Explore ↓" link: stop below the sticky header instead of under it */
+[data-hero-target] {
+  scroll-margin-top: 96px;
+}

@@ -10,6 +10,7 @@
 
 import type { InvoiceData } from "utility/services/orders";
 import { formatPrice } from "utility/formatMoney";
+import { BRAND_LOGO_ALT, BRAND_LOGO_SRC } from "components/icons";
 
 function formatDate(dateStr: string): string {
   try {
@@ -24,6 +25,8 @@ function formatDate(dateStr: string): string {
 }
 
 function buildInvoiceHtml(invoice: InvoiceData, appName: string): string {
+  // Full address: the invoice is written into an empty frame/tab, which has no base address of its own to resolve "/assets/..." against.
+  const logoUrl = typeof window !== "undefined" ? `${window.location.origin}${BRAND_LOGO_SRC}` : BRAND_LOGO_SRC;
   const fmt = (n: number) => formatPrice(n, invoice.currency);
   const addr = invoice.shippingAddress;
   const addressLines = [
@@ -68,7 +71,7 @@ function buildInvoiceHtml(invoice: InvoiceData, appName: string): string {
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
-  <title>Invoice ${invoice.invoiceNumber}</title>
+  <title>${appName} Invoice ${invoice.invoiceNumber}</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -77,7 +80,7 @@ function buildInvoiceHtml(invoice: InvoiceData, appName: string): string {
 
     /* Header */
     .header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 28px; border-bottom: 2px solid #e0e0ec; }
-    .brand-name { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; color: #024830; }
+    .brand-logo { display: block; height: 72px; width: auto; }
     .brand-tagline { font-size: 11px; color: #9b9bb0; margin-top: 2px; }
     .invoice-title { text-align: right; }
     .invoice-word { font-size: 28px; font-weight: 800; color: #1a1a2e; letter-spacing: -0.02em; }
@@ -138,7 +141,7 @@ function buildInvoiceHtml(invoice: InvoiceData, appName: string): string {
     <!-- Header -->
     <div class="header">
       <div>
-        <div class="brand-name">${appName}</div>
+        <img class="brand-logo" src="${logoUrl}" alt="${BRAND_LOGO_ALT}"/>
         <div class="brand-tagline">Order Invoice</div>
       </div>
       <div class="invoice-title">
@@ -305,6 +308,19 @@ export function downloadInvoicePdf(invoice: InvoiceData, appName = "Aqvelia"): v
     }
   };
 
-  // Wait 350ms for fonts and styles to compute before invoking print
-  setTimeout(triggerPrint, 350);
+  // Wait for the logo (and give fonts and styles 350ms to compute) before invoking print
+  const logo = doc.querySelector<HTMLImageElement>("img.brand-logo");
+  if (!logo || logo.complete) {
+    setTimeout(triggerPrint, 350);
+  } else {
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      setTimeout(triggerPrint, 350);
+    };
+    logo.addEventListener("load", start);
+    logo.addEventListener("error", start);
+    setTimeout(start, 3000);
+  }
 }

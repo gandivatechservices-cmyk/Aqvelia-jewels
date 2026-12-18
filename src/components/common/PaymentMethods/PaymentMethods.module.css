@@ -1,0 +1,47 @@
+.list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Every logo sits on a card of the same size */
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  aspect-ratio: 780 / 500;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgba(197, 161, 107, 0.6), 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Logos with no background of their own get some room around them */
+.wordmark .logo {
+  object-fit: contain;
+  padding: 6px 7px;
+}
+
+@media (max-width: 480px) {
+  .card {
+    width: 48px;
+  }
+}

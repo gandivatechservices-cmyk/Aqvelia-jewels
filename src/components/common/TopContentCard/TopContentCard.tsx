@@ -3,9 +3,15 @@
 import Link from "next/link";
 import { memo } from "react";
 import { IMAGES } from "../../../constants/images";
+import { Breadcrumb } from "../../ui/Breadcrumb";
 import type { TopContentCardProps } from "./types";
 import styles from "./TopContentCard.module.css";
 
+/**
+ * Page hero used on every inner page.
+ * Split (default): text on the left with the breadcrumb on top, image on the right.
+ * Overlay: dark banner with centered text over the image.
+ */
 export const TopContentCard = memo(function TopContentCard({
   eyebrow,
   title,
@@ -15,6 +21,7 @@ export const TopContentCard = memo(function TopContentCard({
   breadcrumbs,
   badge,
   actions,
+  cta,
   ariaLabel,
   className = "",
   children,
@@ -24,30 +31,17 @@ export const TopContentCard = memo(function TopContentCard({
 }: TopContentCardProps) {
   const computedAriaLabel =
     ariaLabel || (typeof title === "string" ? title : "Hero Banner");
-
-  const renderBreadcrumbs = () =>
-    breadcrumbs && breadcrumbs.length > 0 ? (
-      <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
-        {breadcrumbs.map((b, idx) => (
-          <span key={idx} className={styles.breadcrumbItem}>
-            {b.href ? (
-              <Link href={b.href} className={styles.breadcrumbLink}>
-                {b.label}
-              </Link>
-            ) : (
-              <span className={styles.breadcrumbCurrent}>{b.label}</span>
-            )}
-            {idx < breadcrumbs.length - 1 && <span className={styles.breadcrumbSeparator}>/</span>}
-          </span>
-        ))}
-      </nav>
-    ) : null;
+  const hasBreadcrumbs = Boolean(breadcrumbs && breadcrumbs.length > 0);
 
   if (variant === "split") {
     return (
       <section className={`${styles.heroSplit} ${className}`} aria-label={computedAriaLabel}>
         <div className={styles.splitContent}>
-          <div className={styles.splitTop}>{renderBreadcrumbs()}</div>
+          {hasBreadcrumbs && (
+            <div className={styles.splitTop}>
+              <Breadcrumb items={breadcrumbs!} />
+            </div>
+          )}
           <div className={styles.splitBody}>
             {eyebrow && <span className={styles.splitEyebrow}>{eyebrow}</span>}
             <h1 className={styles.splitTitle}>{title}</h1>
@@ -57,6 +51,11 @@ export const TopContentCard = memo(function TopContentCard({
                 {badge}
                 {actions}
               </div>
+            )}
+            {cta && (
+              <Link href={cta.href} className={styles.splitCta}>
+                {cta.label}
+              </Link>
             )}
             {children}
           </div>
@@ -92,36 +91,18 @@ export const TopContentCard = memo(function TopContentCard({
 
       {/* Hero Foreground Content */}
       <div className={`${styles.heroContent} ${styles[align]}`}>
-        {/* Optional Breadcrumbs */}
-        {breadcrumbs && breadcrumbs.length > 0 && (
-          <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
-            {breadcrumbs.map((b, idx) => (
-              <span key={idx} className={styles.breadcrumbItem}>
-                {b.href ? (
-                  <Link href={b.href} className={styles.breadcrumbLink}>
-                    {b.label}
-                  </Link>
-                ) : (
-                  <span className={styles.breadcrumbCurrent}>{b.label}</span>
-                )}
-                {idx < breadcrumbs.length - 1 && (
-                  <span className={styles.breadcrumbSeparator}>/</span>
-                )}
-              </span>
-            ))}
-          </nav>
+        {hasBreadcrumbs && (
+          <div className={styles.overlayBreadcrumbs}>
+            <Breadcrumb items={breadcrumbs!} tone="light" />
+          </div>
         )}
 
-        {/* Optional Eyebrow */}
         {eyebrow && <span className={styles.heroEyebrow}>{eyebrow}</span>}
 
-        {/* Main Title */}
         <h1 className={styles.heroTitle}>{title}</h1>
 
-        {/* Optional Subtitle */}
         {subtitle && <p className={styles.heroSubtitle}>{subtitle}</p>}
 
-        {/* Optional Badge & Actions Row */}
         {(badge || actions) && (
           <div className={styles.metaRow}>
             {badge}
@@ -129,7 +110,6 @@ export const TopContentCard = memo(function TopContentCard({
           </div>
         )}
 
-        {/* Optional Children */}
         {children}
       </div>
     </section>

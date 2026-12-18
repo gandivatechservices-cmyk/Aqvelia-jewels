@@ -3,7 +3,15 @@ import { Philosopher } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import { JsonLd } from "components/seo";
-import { LOGO_PATH, SITE_DESCRIPTION, SITE_NAME, SITE_URL, organizationJsonLd } from "lib/seo";
+import {
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_PATH,
+  OG_IMAGE_WIDTH,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+  organizationJsonLd,
+} from "lib/seo";
 
 const philosopher = Philosopher({
   weight: ["400", "700"],
@@ -26,7 +34,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: SITE_NAME,
     locale: "en_GB",
-    images: [{ url: LOGO_PATH, width: 512, height: 512, alt: SITE_NAME }],
+    images: [{ url: OG_IMAGE_PATH, width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT, alt: `${SITE_NAME} Jewels logo` }],
     title: `${SITE_NAME} | Timeless Elegance, Crafted for You`,
     description: SITE_DESCRIPTION,
   },
@@ -34,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${SITE_NAME} | Timeless Elegance, Crafted for You`,
     description: SITE_DESCRIPTION,
-    images: [LOGO_PATH],
+    images: [OG_IMAGE_PATH],
   },
   robots: {
     index: true,

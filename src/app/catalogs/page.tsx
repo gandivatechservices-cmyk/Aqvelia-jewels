@@ -63,9 +63,10 @@ export default function CatalogsPage() {
             ) : undefined
           }
           ariaLabel="Jewellery Catalogs"
+          cta={{ label: "Explore the catalogs ↓", href: "#hero-content" }}
         />
 
-        <Container>
+        <Container id="hero-content" data-hero-target>
           <div className={styles.pageStack}>
 
           {error && <p role="alert">{error}</p>}

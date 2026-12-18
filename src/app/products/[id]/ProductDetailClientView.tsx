@@ -388,7 +388,7 @@ export function ProductDetailClientView({
           {/* Related Products Rail */}
           {relatedProducts.length > 0 && (
             <ProductRail
-              title="You Might Also Like"
+              title="Explore"
               subtitle="More fresh picks from this category"
               products={relatedProducts.map((p) => {
                 const cartItem = cartItems.find((ci) => ci.productId === p._id);

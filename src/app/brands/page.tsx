@@ -107,9 +107,10 @@ export default function BrandsPage() {
             ) : undefined
           }
           ariaLabel="Jewelry Brands & Designers"
+          cta={{ label: "Explore the brands ↓", href: "#hero-content" }}
         />
 
-        <Container>
+        <Container id="hero-content" data-hero-target>
           <div className={styles.mainWrapper}>
             <div className={styles.searchWrap}>
               <SearchIcon size={18} className={styles.searchIcon} />

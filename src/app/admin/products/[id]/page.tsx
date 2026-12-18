@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { Alert, App, Button, Card, Col, Descriptions, Empty, Flex, Image, List, Rate, Row, Space, Spin, Table, Tag, Tooltip, Typography } from "antd";
+import { Alert, App, Button, Card, Col, Descriptions, Empty, Flex, Image, Rate, Row, Space, Spin, Table, Tag, Tooltip, Typography } from "antd";
+import { AdminList } from "components/admin/AdminList";
 import type { ColumnsType } from "antd/es/table";
 import {
   ArrowLeftOutlined,
@@ -317,16 +318,16 @@ function ProductDetail() {
               {sales.recent.length === 0 ? (
                 <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="No orders yet" />
               ) : (
-                <List
+                <AdminList
                   size="small"
                   dataSource={sales.recent}
                   renderItem={({ order, item }) => (
-                    <List.Item extra={<Typography.Text strong>× {item.quantity}</Typography.Text>}>
-                      <List.Item.Meta
+                    <AdminList.Item extra={<Typography.Text strong>× {item.quantity}</Typography.Text>}>
+                      <AdminList.Item.Meta
                         title={<Link href={`/admin/orders/${order._id}`}>#{order._id.slice(-8).toUpperCase()}</Link>}
                         description={new Date(order.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
                       />
-                    </List.Item>
+                    </AdminList.Item>
                   )}
                 />
               )}
@@ -336,12 +337,12 @@ function ProductDetail() {
               {reviews.length === 0 ? (
                 <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="No reviews yet" />
               ) : (
-                <List
+                <AdminList
                   size="small"
                   dataSource={reviews.slice(0, 4)}
                   renderItem={(review) => (
-                    <List.Item>
-                      <List.Item.Meta
+                    <AdminList.Item>
+                      <AdminList.Item.Meta
                         title={
                           <Space>
                             <Typography.Text strong>{getReviewerName(review)}</Typography.Text>
@@ -350,7 +351,7 @@ function ProductDetail() {
                         }
                         description={review.comment || "No comment"}
                       />
-                    </List.Item>
+                    </AdminList.Item>
                   )}
                 />
               )}

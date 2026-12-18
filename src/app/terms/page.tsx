@@ -125,10 +125,10 @@ const FALLBACK_TERMS_POLICY: Policy = {
       id: "contact-orniva",
       heading: "10. Contact Information",
       content:
-        "If you have questions regarding these terms, orders, or support:\nAqvelia\nEmail: returns@ornivajewels.com\nTelephone: +91 97232 60109\nPlease quote your order number for expedited support.",
+        "If you have questions regarding these terms, orders, or support:\nAqvelia\nEmail: returns@aqveliajewels.com\nTelephone: +91 97232 60109\nPlease quote your order number for expedited support.",
       items: [
         "Aqvelia Customer Care",
-        "Email: returns@ornivajewels.com",
+        "Email: returns@aqveliajewels.com",
         "Telephone: +91 97232 60109",
       ],
     },
@@ -138,7 +138,7 @@ const FALLBACK_TERMS_POLICY: Policy = {
   metadata: {
     freeDeliveryThreshold: 40,
     standardDeliveryFee: 4,
-    email: "returns@ornivajewels.com",
+    email: "returns@aqveliajewels.com",
     phone: "+91 97232 60109",
   },
 };
@@ -283,13 +283,13 @@ export default function TermsPage() {
                 </div>
 
                 <div className={styles.contactGrid}>
-                  <a href="mailto:returns@ornivajewels.com" className={styles.contactMethod}>
+                  <a href="mailto:returns@aqveliajewels.com" className={styles.contactMethod}>
                     <div className={styles.contactIconCircle}>
                       ✉
                     </div>
                     <div className={styles.contactInfoText}>
                       <span className={styles.contactLabel}>Email Customer Care</span>
-                      <span className={styles.contactValue}>returns@ornivajewels.com</span>
+                      <span className={styles.contactValue}>returns@aqveliajewels.com</span>
                     </div>
                   </a>
 

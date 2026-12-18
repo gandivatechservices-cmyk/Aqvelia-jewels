@@ -6,10 +6,9 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { StoreLayout } from "../../../components/StoreLayout";
 import { Container } from "../../../components/layout/Container";
-import { Breadcrumb } from "../../../components/ui/Breadcrumb";
 import { Rating } from "../../../components/ui/Rating";
 import { Tabs } from "../../../components/ui/Tabs";
-import { ProductCard, ProductImageLightbox, ProductGallery } from "../../../components/common";
+import { ProductCard, ProductImageLightbox, ProductGallery, RichText } from "../../../components/common";
 import { Skeleton } from "../../../components/ui/Skeleton";
 import { EmptyState } from "../../../components/ui/EmptyState";
 import { Button } from "../../../components/ui/Button";
@@ -69,7 +68,7 @@ function getProductWeight(p: Product): string {
   return "Pack";
 }
 
-import { formatUnit, uniqueVariantLabels } from "utility/variantLabels";
+import { colorFullName, formatUnit, uniqueVariantLabels } from "utility/variantLabels";
 import { VariantSelector, canGroupVariants } from "./VariantSelector";
 import { SizeSelector } from "components/common/SizeSelector";
 import SpecList from "components/common/SpecList/SpecList";
@@ -83,7 +82,16 @@ function formatVariantOptionLabel(v: Variant, index: number): string {
   if (v.attributes?.size) return v.attributes.size;
   if (v.attributes?.packSize) return v.attributes.packSize;
   if (v.attributes && Object.keys(v.attributes).length > 0) {
-    return Object.entries(v.attributes).map(([key, value]) => (key === "unit" ? formatUnit(value) : value)).join(" / ");
+    const metal = v.attributes.metal ?? "";
+    return Object.entries(v.attributes)
+      .map(([key, value]) => ({
+        key,
+        text: key === "unit" ? formatUnit(value) : /colou?r/i.test(key) && value ? colorFullName(value, metal) : value,
+      }))
+      // "Silver / 925 / Silver" says silver twice, so a colour that only repeats the metal is left out
+      .filter(({ key, text }) => !(/colou?r/i.test(key) && metal && text.toLowerCase() === metal.trim().toLowerCase()))
+      .map(({ text }) => text)
+      .join(" / ");
   }
 
   // No attributes to describe this option — fall back to its name, then the SKU.
@@ -370,10 +378,13 @@ export default function ProductDetailPage({
       label: "Description & Details",
       content: (
         <div className={styles.tabContent}>
-          <p className={styles.tabDescriptionText}>
-            {product?.description ||
-              "A handcrafted piece made with certified materials and finished by our master artisans, designed to be treasured for a lifetime."}
-          </p>
+          <RichText
+            className={styles.tabDescriptionText}
+            html={
+              product?.description ||
+              "A handcrafted piece made with certified materials and finished by our master artisans, designed to be treasured for a lifetime."
+            }
+          />
 
           <div className={styles.attributesGrid}>
             <div className={styles.attributeCard}>
@@ -563,20 +574,6 @@ export default function ProductDetailPage({
     <StoreLayout>
       <Container>
         <div className={styles.container}>
-          {/* 1. BREADCRUMB */}
-          <nav aria-label="Breadcrumb" className={styles.breadcrumbRow}>
-            <Breadcrumb
-              items={[
-                { label: "Home", href: "/" },
-                { label: "Products", href: "/products" },
-                ...(category
-                  ? [{ label: category.name, href: `/category/${category.slug}` }]
-                  : []),
-                { label: product.name },
-              ]}
-            />
-          </nav>
-
           {/* 2. PRODUCT HERO */}
           <section className={styles.heroLayout} aria-label="Product Overview">
             {/* LEFT: Product image / gallery */}
@@ -868,44 +865,23 @@ export default function ProductDetailPage({
                 </div>
               )}
 
-              {/* DELIVERY & TRUST INFORMATION */}
-              <div className={styles.trustDeliveryCard}>
-                <div className={styles.trustItem}>
-                  <div className={styles.trustIconWrap}>
-                    <DiamondIcon size={15} />
-                  </div>
-                  <div>
-                    <span className={styles.trustTitle}>Certified Jewellery:</span>
-                    <span>100% Hallmarked gold &amp; certified diamonds</span>
-                  </div>
-                </div>
-                <div className={styles.trustItem}>
-                  <div className={styles.trustIconWrap}>
-                    <TruckIcon size={15} />
-                  </div>
-                  <div>
-                    <span className={styles.trustTitle}>Insured Shipping:</span>
-                    <span>Complimentary express delivery with transit insurance</span>
-                  </div>
-                </div>
-                <div className={styles.trustItem}>
-                  <div className={styles.trustIconWrap}>
-                    <RefreshCwIcon size={15} />
-                  </div>
-                  <div>
-                    <span className={styles.trustTitle}>30-Day Easy Returns:</span>
-                    <span>Hassle-free money back guarantee &amp; exchange</span>
-                  </div>
-                </div>
-                <div className={styles.trustItem}>
-                  <div className={styles.trustIconWrap}>
-                    <ShieldCheckIcon size={15} />
-                  </div>
-                  <div>
-                    <span className={styles.trustTitle}>Lifetime Care:</span>
-                    <span>Free annual polishing &amp; prong inspection</span>
-                  </div>
-                </div>
+              {/* AQVELIA ASSURES YOU: icon badges */}
+              <div className={styles.assure}>
+                <h3 className={styles.assureTitle}>AQVELIA assures you</h3>
+                <ul className={styles.assureList}>
+                  {[
+                    { icon: <DiamondIcon size={22} />, title: "Certified Jewellery", text: "Hallmarked gold & certified diamonds" },
+                    { icon: <TruckIcon size={22} />, title: "Insured Shipping", text: "Free express delivery" },
+                    { icon: <RefreshCwIcon size={22} />, title: "30-Day Easy Returns", text: "Money back or exchange" },
+                    { icon: <ShieldCheckIcon size={22} />, title: "Lifetime Care", text: "Free annual polishing" },
+                  ].map((item) => (
+                    <li key={item.title} className={styles.assureItem}>
+                      <span className={styles.assureIcon} aria-hidden="true">{item.icon}</span>
+                      <span className={styles.assureLabel}>{item.title}</span>
+                      <span className={styles.assureText}>{item.text}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </section>
@@ -921,10 +897,10 @@ export default function ProductDetailPage({
 
           {/* 4. YOU MIGHT ALSO LIKE (Static 4-product grid with View All button) */}
           {relatedProducts.length > 0 && (
-            <section className={styles.relatedSection} aria-label="You Might Also Like">
+            <section className={styles.relatedSection} aria-label="Explore">
               <div className={styles.relatedHeader}>
                 <div className={styles.relatedTitleGroup}>
-                  <h2 className={styles.relatedTitle}>You Might Also Like</h2>
+                  <h2 className={styles.relatedTitle}>Explore</h2>
                   <p className={styles.relatedSubtitle}>More fresh picks from this category</p>
                 </div>
                 <Link

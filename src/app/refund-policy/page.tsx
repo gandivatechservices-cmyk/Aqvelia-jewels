@@ -53,10 +53,10 @@ const FALLBACK_REFUND_POLICY: Policy = {
       id: "damaged-faulty-items",
       heading: "Damaged or Transit-Affected Deliveries",
       content:
-        "Every shipment from AQVELIA is fully insured. In the unlikely event that your jewelry arrives damaged or missing an item, please notify our concierge team within 48 hours at returns@ornivajewels.com with photos of the tamper-evident packaging.",
+        "Every shipment from AQVELIA is fully insured. In the unlikely event that your jewelry arrives damaged or missing an item, please notify our concierge team within 48 hours at returns@aqveliajewels.com with photos of the tamper-evident packaging.",
       items: [
         "Inspect your luxury package upon receipt",
-        "Notify returns@ornivajewels.com within 48 hours",
+        "Notify returns@aqveliajewels.com within 48 hours",
         "Complimentary insured courier collection arranged immediately",
       ],
     },
@@ -94,10 +94,10 @@ const FALLBACK_REFUND_POLICY: Policy = {
       id: "contact-us",
       heading: "Concierge Assistance",
       content:
-        "AQVELIA Client Care\nEmail: returns@ornivajewels.com\nConcierge: +91 97232 60109\nHours: Mon - Sat: 10:00 AM - 7:30 PM\nYour statutory consumer rights are fully preserved.",
+        "AQVELIA Client Care\nEmail: returns@aqveliajewels.com\nConcierge: +91 97232 60109\nHours: Mon - Sat: 10:00 AM - 7:30 PM\nYour statutory consumer rights are fully preserved.",
       items: [
         "Brand: AQVELIA",
-        "Email: returns@ornivajewels.com",
+        "Email: returns@aqveliajewels.com",
         "Phone: +91 97232 60109",
       ],
     },
@@ -105,7 +105,7 @@ const FALLBACK_REFUND_POLICY: Policy = {
   isActive: true,
   lastUpdated: new Date().toISOString(),
   metadata: {
-    email: "returns@ornivajewels.com",
+    email: "returns@aqveliajewels.com",
     phone: "+91 97232 60109",
   },
 };
@@ -200,8 +200,8 @@ export default function RefundPolicyPage() {
                 <p className={styles.sidebarHelpP}>
                   Our concierge team is on standby to assist with certificates, packaging, or insured courier collections.
                 </p>
-                <a href="mailto:returns@ornivajewels.com" className={styles.sidebarHelpLink}>
-                  <span>returns@ornivajewels.com</span>
+                <a href="mailto:returns@aqveliajewels.com" className={styles.sidebarHelpLink}>
+                  <span>returns@aqveliajewels.com</span>
                   <ArrowRightIcon size={13} />
                 </a>
               </div>
@@ -261,13 +261,13 @@ export default function RefundPolicyPage() {
                 </div>
 
                 <div className={styles.contactGrid}>
-                  <a href="mailto:returns@ornivajewels.com" className={styles.contactMethod}>
+                  <a href="mailto:returns@aqveliajewels.com" className={styles.contactMethod}>
                     <div className={styles.contactIconCircle}>
                       ✉
                     </div>
                     <div className={styles.contactInfoText}>
                       <span className={styles.contactLabel}>Email Us Directly</span>
-                      <span className={styles.contactValue}>returns@ornivajewels.com</span>
+                      <span className={styles.contactValue}>returns@aqveliajewels.com</span>
                     </div>
                   </a>
 

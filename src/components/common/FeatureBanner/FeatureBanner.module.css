@@ -1,0 +1,299 @@
+.banner {
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: clamp(420px, 40vw, 580px);
+  overflow: hidden;
+  background: #1A140E;
+  color: #FAF8F4;
+}
+
+/* PICTURE: slightly taller than the banner so it can drift without showing gaps */
+.media {
+  position: absolute;
+  inset: -40px 0;
+  z-index: -2;
+  transform: translate3d(0, var(--shift, 0px), 0);
+  will-change: transform;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.14);
+  opacity: 0.6;
+  transition: transform 2.4s var(--ease), opacity 1.4s ease;
+}
+
+.banner[data-visible="true"] .image {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* Dark on the text side, clear on the picture side */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(20, 14, 9, 0.92) 0%, rgba(20, 14, 9, 0.72) 34%, rgba(20, 14, 9, 0.12) 68%, rgba(20, 14, 9, 0) 100%),
+    linear-gradient(180deg, rgba(20, 14, 9, 0.25) 0%, rgba(20, 14, 9, 0) 30%, rgba(20, 14, 9, 0.4) 100%);
+}
+
+/* Same width and side padding as the page container, so the text lines up with the sections above and below */
+.inner {
+  width: 100%;
+  max-width: var(--container-max, 1320px);
+  margin-inline: auto;
+  padding: clamp(56px, 7vw, 96px) 24px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 560px;
+}
+
+/* ENTRANCE (plays once, when the banner scrolls into view) */
+.eyebrow,
+.title,
+.subtitle,
+.description,
+.point,
+.cta {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.banner[data-visible="true"] .eyebrow,
+.banner[data-visible="true"] .title,
+.banner[data-visible="true"] .subtitle,
+.banner[data-visible="true"] .description,
+.banner[data-visible="true"] .point,
+.banner[data-visible="true"] .cta {
+  animation: rise 1s var(--ease) forwards;
+}
+
+.banner[data-visible="true"] .eyebrow { animation-delay: 0.1s; }
+.banner[data-visible="true"] .title { animation-delay: 0.25s; }
+.banner[data-visible="true"] .subtitle { animation-delay: 0.4s; }
+.banner[data-visible="true"] .description { animation-delay: 0.5s; }
+.banner[data-visible="true"] .point { animation-delay: calc(0.6s + var(--i, 0) * 0.1s); }
+.banner[data-visible="true"] .cta { animation-delay: 0.95s; }
+
+.eyebrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #DFCA9E;
+}
+
+/* gold line that draws itself in */
+.eyebrow::before {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: #DFCA9E;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.banner[data-visible="true"] .eyebrow::before {
+  animation: draw 0.9s var(--ease) 0.35s forwards;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif, serif);
+  font-size: clamp(2.2rem, 4.6vw, 4rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: #FAF8F4;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+
+.subtitle {
+  margin: 14px 0 0;
+  font-family: var(--font-serif, serif);
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  line-height: 1.4;
+  color: #DFCA9E;
+}
+
+.description {
+  max-width: 460px;
+  margin: 16px 0 0;
+  font-family: var(--font-sans, sans-serif);
+  font-size: clamp(0.92rem, 1.2vw, 1.02rem);
+  line-height: 1.7;
+  color: #E9E2D8;
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.point {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.9rem;
+  color: #FAF8F4;
+}
+
+.pointIcon {
+  flex-shrink: 0;
+  padding: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: #DFCA9E;
+  background: rgba(223, 202, 158, 0.16);
+  border: 1px solid rgba(223, 202, 158, 0.5);
+}
+
+.cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 52px;
+  margin-top: 32px;
+  padding: 0 32px;
+  border-radius: 9999px;
+  background: var(--color-primary, #A77B3F);
+  color: #ffffff;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  overflow: hidden;
+  transition: background-color 0.3s ease, gap 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* light that sweeps across on hover */
+.cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s var(--ease);
+}
+
+.cta:hover {
+  background: #8E662F;
+  gap: 18px;
+  box-shadow: 0 12px 30px rgba(167, 123, 63, 0.5);
+}
+
+.cta:hover::after {
+  transform: translateX(120%);
+}
+
+.cta:focus-visible {
+  outline: 2px solid #DFCA9E;
+  outline-offset: 3px;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes draw {
+  to { transform: scaleX(1); }
+}
+
+/* TABLET */
+@media (max-width: 960px) {
+  .overlay {
+    background:
+      linear-gradient(90deg, rgba(20, 14, 9, 0.9) 0%, rgba(20, 14, 9, 0.62) 55%, rgba(20, 14, 9, 0.18) 100%),
+      linear-gradient(180deg, rgba(20, 14, 9, 0.2) 0%, rgba(20, 14, 9, 0.4) 100%);
+  }
+}
+
+/* PHONE: picture on top, text below it on a dark fade, so the text never covers the subject */
+@media (max-width: 640px) {
+  .banner {
+    display: block;
+    min-height: 0;
+  }
+
+  .media {
+    inset: -40px 0 auto 0;
+    height: 400px;
+  }
+
+  .overlay {
+    background: linear-gradient(180deg, rgba(26, 20, 14, 0.1) 0, rgba(26, 20, 14, 0) 140px, #1A140E 360px);
+  }
+
+  .inner {
+    padding: 300px 16px 44px;
+  }
+
+  .content {
+    max-width: none;
+  }
+
+  .cta {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  .inner {
+    padding-inline: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media {
+    transform: none;
+  }
+  .image {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+  .eyebrow,
+  .title,
+  .subtitle,
+  .description,
+  .point,
+  .cta {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+  }
+  .eyebrow::before {
+    transform: none;
+    animation: none !important;
+  }
+}

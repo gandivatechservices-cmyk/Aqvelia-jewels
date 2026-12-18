@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from "react";
 import type { Variant } from "utility/services";
-import { formatUnit } from "utility/variantLabels";
+import { colorFullName, colorShortName, formatUnit } from "utility/variantLabels";
 import { SizeSelector } from "components/common/SizeSelector";
 import { isGuideKey, type SizeGuide } from "constants/sizeGuides";
 import { getOptionVisual, type OptionVisual } from "./variantVisuals";
@@ -38,6 +38,10 @@ const blankLabel = (key: string): string => {
 };
 const valueLabel = (key: string, value: string) => (value === "" ? blankLabel(key) : key === "unit" ? formatUnit(value) : value);
 const isColorKey = (key: string) => /colou?r/i.test(key);
+/** Colour / metal / finish options show a real photo of the product in that finish when one exists. */
+const isFinishKey = (key: string) => isColorKey(key) || /metal|finish|tone|plating/i.test(key);
+/** Colour options read as short metal names under their swatch ("Silver", "Gold", "Rose Gold"), never "Default" or "Plated". */
+const optionLabel = (key: string, value: string) => (isColorKey(key) && value ? colorShortName(value) : valueLabel(key, value));
 /** A CSS colour we can paint as a swatch (e.g. "red", "#c00"); anything else falls back to a text button. */
 const swatchColor = (key: string, value: string): string | null =>
   value && isColorKey(key) && typeof CSS !== "undefined" && CSS.supports("color", value) ? value : null;
@@ -103,7 +107,14 @@ export function VariantSelector({ variants, selected, onSelect, sizeGuide = null
         return (
           <div key={key} className={styles.group}>
             <span className={styles.groupTitle}>
-              {keyTitle(key)}: <strong>{selected ? valueLabel(key, current(key)) : ""}</strong>
+              {keyTitle(key)}:{" "}
+              <strong>
+                {!selected
+                  ? ""
+                  : isColorKey(key) && current(key)
+                  ? colorFullName(current(key), selected.attributes?.metal ?? "")
+                  : valueLabel(key, current(key))}
+              </strong>
             </span>
             <div className={styles.options} role="radiogroup" aria-label={keyTitle(key)}>
               {values.map((value, index) => {
@@ -114,10 +125,14 @@ export function VariantSelector({ variants, selected, onSelect, sizeGuide = null
                   (v) => v.stock > 0 && keys.every((k) => k === key || valueOf(v, k) === current(k))
                 );
                 const isSelected = current(key) === value;
-                const label = valueLabel(key, value);
+                const label = optionLabel(key, value);
                 const color = swatchColor(key, value);
                 const visual: OptionVisual = color ? { kind: "swatch", background: color } : getOptionVisual(key, value);
-                const caption = visual.kind === "shape" || (visual.kind === "swatch" && !visual.text) ? label : null;
+                // Photo of this exact finish: the variant the option leads to, else any variant with that value.
+                const photo = isFinishKey(key)
+                  ? bestFor(key, value)?.images?.[0] || withValue.find((v) => v.images?.[0])?.images?.[0]
+                  : undefined;
+                const caption = photo || visual.kind === "shape" || (visual.kind === "swatch" && !visual.text) ? label : null;
                 return (
                   <button
                     key={value || "__blank"}
@@ -131,13 +146,19 @@ export function VariantSelector({ variants, selected, onSelect, sizeGuide = null
                     className={[
                       styles.opt,
                       isSelected ? styles.active : "",
-                      visual.kind === "text" ? styles.textOnly : "",
+                      !photo && visual.kind === "text" ? styles.textOnly : "",
+                      photo ? styles.hasPhoto : "",
                       !anyInStock ? styles.outOfStock : "",
                       anyInStock && !comboInStock ? styles.unavailable : "",
                     ].join(" ")}
                     onClick={() => pick(key, value)}
                   >
-                    {visual.kind === "swatch" ? (
+                    {photo ? (
+                      <span className={`${styles.visual} ${styles.photo}`}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={photo} alt="" loading="lazy" draggable={false} />
+                      </span>
+                    ) : visual.kind === "swatch" ? (
                       <span
                         className={`${styles.visual} ${styles.swatch} ${visual.dark ? styles.swatchDark : ""}`}
                         style={{ background: visual.background }}

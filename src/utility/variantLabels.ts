@@ -32,3 +32,24 @@ export function uniqueVariantLabels(variants: Variant[], baseLabel: (variant: Va
     return tag ? `${label} · ${tag}` : label;
   });
 }
+
+/** Short colour name for a swatch caption: "Default Silver" → "Silver", "Rose Gold Plated" → "Rose Gold". */
+export function colorShortName(value: string): string {
+  const short = value
+    .replace(/\bdefault\b/gi, "")
+    .replace(/\bplat(ed|ing)\b/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+  return short || value.trim();
+}
+
+/**
+ * Full colour name for the heading above the swatches. "Plated" is only added to gold tones, and only when the
+ * piece is really silver underneath (or the stored value already says plated): "Gold" → "Gold Plated".
+ */
+export function colorFullName(value: string, metal = ""): string {
+  const short = colorShortName(value);
+  const goldTone = /gold/i.test(short);
+  const plated = /\bplat(ed|ing)\b/i.test(value) || /silver/i.test(metal);
+  return goldTone && plated ? `${short} Plated` : short;
+}

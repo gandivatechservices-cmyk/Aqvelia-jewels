@@ -1,15 +1,14 @@
 import Link from "next/link";
-import { ChevronRightIcon } from "components/icons";
 import type { BreadcrumbProps } from "./types";
 import styles from "./Breadcrumb.module.css";
 
-export function Breadcrumb({
-  items,
-  separator = <ChevronRightIcon size={12} className={styles.separatorIcon} />,
-  className = "",
-}: BreadcrumbProps) {
+/**
+ * Slash-separated trail ("Home / Shop / Rings / Ring 444"). The last item is the current page.
+ * Use `tone="light"` on dark backgrounds.
+ */
+export function Breadcrumb({ items, separator = "/", tone = "default", className = "" }: BreadcrumbProps) {
   return (
-    <nav aria-label="Breadcrumb" className={`${styles.nav} ${className}`}>
+    <nav aria-label="Breadcrumb" className={`${styles.nav} ${tone === "light" ? styles.light : ""} ${className}`}>
       <ol className={styles.list}>
         {items.map((item, index) => {
           const isLast = index === items.length - 1;

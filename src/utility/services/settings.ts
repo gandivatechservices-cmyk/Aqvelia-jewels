@@ -110,9 +110,9 @@ export const settingsService = {
     } catch {
       return {
         name: "Aqvelia",
-        email: "returns@ornivajewels.com",
+        email: "returns@aqveliajewels.com",
         phone: "+91 97232 60109",
-        supportEmail: "returns@ornivajewels.com",
+        supportEmail: "returns@aqveliajewels.com",
         address: "United Kingdom",
       };
     }
@@ -162,9 +162,9 @@ export const settingsService = {
         delivery: fallbackDeliverySettings(),
         storeInfo: {
           name: "Aqvelia",
-          email: "returns@ornivajewels.com",
+          email: "returns@aqveliajewels.com",
           phone: "+91 97232 60109",
-          supportEmail: "returns@ornivajewels.com",
+          supportEmail: "returns@aqveliajewels.com",
           address: "United Kingdom",
         },
         currency: getKnownStoreCurrency(),

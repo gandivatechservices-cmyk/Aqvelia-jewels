@@ -8,10 +8,9 @@
   width: 100%;
 }
 
-.breadcrumbRow {
-  display: flex;
-  align-items: center;
-  font-size: 0.8125rem;
+/* The breadcrumb bar above supplies the spacing under the header */
+.container.afterBar {
+  padding-top: 0;
 }
 
 /* HERO LAYOUT */
@@ -215,11 +214,40 @@
   margin: -4px 0 0 0;
 }
 
+/* Stars, count and the review link always stay on one line */
 .ratingRow {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 8px;
+  min-width: 0;
   font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.ratingRow > * {
+  flex-shrink: 0;
+}
+
+/* If the screen is too narrow even for one row, the link shortens with "..." instead of wrapping */
+.ratingRow > .writeFirstReviewLink,
+.ratingRow > .reviewCount {
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 420px) {
+  .ratingRow {
+    gap: 6px;
+  }
+  .ratingRow .noReviewsLabel,
+  .ratingRow .writeFirstReviewLink,
+  .ratingRow .reviewCount,
+  .ratingRow .ratingScore {
+    font-size: 0.75rem;
+  }
 }
 
 .ratingScore {
@@ -1085,5 +1113,110 @@
 
   .diamondMedia {
     max-width: 320px;
+  }
+}
+
+/* "AQVELIA assures you": a soft card with four round icon badges, each with a title and short line */
+.assure {
+  padding: 20px 20px 22px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBF7F0 100%);
+  border: 1px solid #EFE6D6;
+  box-shadow: 0 6px 20px rgba(33, 26, 20, 0.05);
+}
+
+.assureTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #242321;
+}
+
+.assureTitle::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #E4D5BC, transparent);
+}
+
+.assureList {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assureItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 6px 4px;
+  border-radius: 10px;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.assureItem:hover {
+  transform: translateY(-3px);
+  background: rgba(197, 161, 107, 0.08);
+}
+
+.assureIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  color: #8E662F;
+  background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #F5EADA 100%);
+  border: 1.5px solid #C5A16B;
+  box-shadow: 0 0 0 4px #FFFFFF, 0 0 0 5px #EAD9BC, 0 6px 14px rgba(167, 123, 63, 0.18);
+  transition: transform 0.3s ease;
+}
+
+.assureItem:hover .assureIcon {
+  transform: scale(1.06);
+}
+
+.assureLabel {
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #242321;
+}
+
+.assureText {
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: #77716A;
+}
+
+@media (max-width: 1100px) and (min-width: 769px) {
+  .assureList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .assure {
+    padding: 16px 12px 18px;
+  }
+  .assureList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 18px;
+  }
+  .assureIcon {
+    width: 48px;
+    height: 48px;
   }
 }

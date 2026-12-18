@@ -29,9 +29,15 @@ export * from "../promotional";
 
 export * from "./BrandHeroBanner";
 export * from "./TopContentCard";
+export * from "./BreadcrumbBar";
 export * from "./BackToTop";
 
 export * from "./SizeSelector";
 export * from "./SizeHelpModal";
 export * from "./Reveal";
 export * from "./VideoBanner";
+export * from "./FeatureBanner";
+export * from "./RichText";
+export * from "./SplitFeature";
+export * from "./PaymentMethods";
+export * from "./DeveloperCredit";

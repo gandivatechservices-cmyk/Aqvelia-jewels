@@ -37,12 +37,14 @@ export function DiamondIcon({ size = 24, className = "", color = "currentColor",
   );
 }
 
-/** The official crest logo (public/assets/images/aqvelia-logo.png, 900x500). */
+/** The official Aqvelia Jewels logo (public/assets/images/aqvelia-logo.png, 760x429, transparent). */
 export const BRAND_LOGO_SRC = "/assets/images/aqvelia-logo.png";
-/** Cream-lettered version for dark backgrounds (footer, admin sidebar). */
+/** Cream-lettered version for dark backgrounds (footer, admin sidebar, splash screen). */
 export const BRAND_LOGO_LIGHT_SRC = "/assets/images/aqvelia-logo-light.png";
-/** The crest is taller than a one-line wordmark, so it renders a little larger than the height passed in. */
-const LOGO_SCALE = 1.6;
+/** What screen readers and search engines read for the logo image. */
+export const BRAND_LOGO_ALT = "AQVELIA Jewels";
+/** The logo is taller than a one-line wordmark, so it renders a little larger than the height passed in. */
+const LOGO_SCALE = 1.95;
 
 export function AtlasLogo({
   className = "",
@@ -78,9 +80,9 @@ export function AtlasLogo({
         {/* Dark-lettered logo for light backgrounds; the cream one shows on dark ones (forced by `light`, or
             automatically while the header is transparent over the hero: see globals.css). */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {!light && <img src={BRAND_LOGO_SRC} alt="AQVELIA" className="orniva-logo-dark" style={logoStyle} />}
+        {!light && <img src={BRAND_LOGO_SRC} alt={BRAND_LOGO_ALT} className="orniva-logo-dark" style={logoStyle} />}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={BRAND_LOGO_LIGHT_SRC} alt={light ? "AQVELIA" : ""} aria-hidden={!light} className="orniva-logo-light" style={{ ...logoStyle, display: light ? "block" : "none" }} />
+        <img src={BRAND_LOGO_LIGHT_SRC} alt={light ? BRAND_LOGO_ALT : ""} aria-hidden={!light} className="orniva-logo-light" style={{ ...logoStyle, display: light ? "block" : "none" }} />
       </span>
     );
   }

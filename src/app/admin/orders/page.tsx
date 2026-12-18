@@ -24,13 +24,13 @@ import {
   Badge,
   Tabs,
   Flex,
-  List,
   Tooltip,
   Popover,
 } from "antd";
 import type { Dayjs } from "dayjs";
 import type { ColumnsType } from "antd/es/table";
 import type { MenuProps } from "antd";
+import { AdminList } from "components/admin/AdminList";
 import {
   CheckCircleOutlined,
   EditOutlined,
@@ -846,15 +846,15 @@ function OrdersView() {
               <Row gutter={[12, 12]} style={{ maxWidth: 1250 }}>
                 <Col xs={24} xl={11}>
                   <Card size="small" title={<span style={{ fontSize: 13 }}>Items</span>} style={{ height: "100%" }} styles={{ header: { background: "#FAF8F4", color: "#8E662F" } }}>
-                    <List
+                    <AdminList
                       size="small"
                       dataSource={order.items}
                       renderItem={(item) => (
-                        <List.Item
+                        <AdminList.Item
                           key={`${item.productId}-${item.variantId}`}
                           extra={<Typography.Text strong>{formatInStore(order, item.price, storeCurrency)}</Typography.Text>}
                         >
-                          <List.Item.Meta
+                          <AdminList.Item.Meta
                             avatar={
                               <Image
                                 width={40}
@@ -876,7 +876,7 @@ function OrdersView() {
                               </Space>
                             }
                           />
-                        </List.Item>
+                        </AdminList.Item>
                       )}
                     />
                   </Card>

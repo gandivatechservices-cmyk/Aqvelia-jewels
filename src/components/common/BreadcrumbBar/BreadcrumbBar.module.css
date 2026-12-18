@@ -1,0 +1,16 @@
+.bar {
+  width: 100%;
+  padding-block: 30px;
+}
+
+@media (max-width: 960px) {
+  .bar {
+    padding-block: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .bar {
+    padding-block: 18px;
+  }
+}

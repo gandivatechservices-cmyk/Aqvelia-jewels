@@ -935,9 +935,10 @@ function ProductsViewContent({ initialCategorySlug }: ProductsViewProps) {
             </span>
           }
           ariaLabel={heroData.ariaLabel}
+          cta={{ label: "Explore the pieces ↓", href: "#hero-content" }}
         />
 
-        <Container size="wide">
+        <Container size="wide" id="hero-content" data-hero-target>
           <div className={styles.contentWrapper}>
             <div className={styles.layout}>
             {/* Desktop Filters Sidebar (Constant & Internally Scrollable) */}

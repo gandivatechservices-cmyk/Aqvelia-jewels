@@ -63,7 +63,7 @@ export default function ContactPage() {
                 </div>
                 <div className={styles.infoContent}>
                   <h3 className={styles.infoTitle}>Email Concierge</h3>
-                  <span className={styles.infoValue}>support@ornivajewels.com</span>
+                  <span className={styles.infoValue}>support@aqveliajewels.com</span>
                   <span className={styles.infoSub}>Online response within 4 hours</span>
                 </div>
               </div>
