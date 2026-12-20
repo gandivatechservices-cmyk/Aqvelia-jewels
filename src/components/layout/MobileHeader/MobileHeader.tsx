@@ -7,13 +7,11 @@ import {
   AtlasLogo,
   MenuIcon,
   CartIcon,
-  SearchIcon,
   UserIcon,
-  HeartIcon,
 } from "components/icons";
 import { Drawer } from "components/ui/Drawer";
 import { SearchAutocomplete } from "components/common/SearchAutocomplete";
-import { useAuth, useCart, useHeaderSettings, useWishlist } from "hooks";
+import { useAuth, useCart, useHeaderSettings } from "hooks";
 import { formatDisplayPrice } from "../../../lib/currency/displayCurrencyStore";
 import { useDisplayCurrency } from "../../../hooks/useDisplayCurrency";
 import { useStoreCurrency } from "../../../hooks/useStoreCurrency";
@@ -31,7 +29,6 @@ export function MobileHeader({ onOpenCart }: MobileHeaderProps) {
   const storeCurrency = useStoreCurrency();
   const { logo, search, basketLabel } = useHeaderSettings();
   useDisplayCurrency(); // re-render when the shopper changes currency
-  const { productIds } = useWishlist();
 
   const [mounted, setMounted] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -41,6 +38,40 @@ export function MobileHeader({ onOpenCart }: MobileHeaderProps) {
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  // Home, Cart, Wishlist and Account are already in the bottom bar, so the menu only lists everything else,
+  // most-used first. Account links only show to signed-in shoppers.
+  const menuGroups: { title: string; links: { href: string; label: string; highlight?: boolean }[] }[] = [
+    {
+      title: "Shop",
+      links: [
+        { href: "/products", label: "Shop All Jewellery" },
+        { href: "/categories", label: "Collections" },
+        { href: "/custom-jewellery", label: "Custom Jewellery" },
+      ],
+    },
+    ...(mounted && isAuthenticated
+      ? [
+          {
+            title: "My Account",
+            links: [
+              { href: "/orders", label: "My Orders" },
+              ...(isAdmin ? [{ href: "/admin/dashboard", label: "Admin Console", highlight: true }] : []),
+            ],
+          },
+        ]
+      : []),
+    {
+      title: "Discover",
+      links: [
+        { href: "/about", label: "Our Story" },
+        { href: "/manufacturing", label: "Our Manufacturing" },
+        { href: "/reviews", label: "Customer Reviews" },
+        { href: "/blog", label: "Blog & Guides" },
+        { href: "/contact", label: "Contact Us" },
+      ],
+    },
+  ];
 
 
   return (
@@ -84,119 +115,84 @@ export function MobileHeader({ onOpenCart }: MobileHeaderProps) {
         isOpen={isMenuOpen}
         onClose={() => setIsMenuOpen(false)}
         placement="left"
-        title={<AtlasLogo height={24} text={logo.text} tagline={logo.tagline} imageUrl={logo.imageUrl} />}
-      >
-        <div className={styles.drawerContent}>
-          {/* USER PROFILE / SIGN-IN SECTION */}
+        className={styles.menuDrawer}
+        title={
           <div className={styles.drawerUserSection}>
             {mounted && isAuthenticated ? (
-              <div className={styles.userInfo}>
-                <div className={styles.userAvatar}>
-                  <UserIcon size={22} />
+                <div className={styles.userInfo}>
+                  <div className={styles.userAvatar}>
+                    <UserIcon size={22} />
+                  </div>
+                  <div className={styles.userMeta}>
+                    <div className={styles.userName}>{user?.name}</div>
+                    <div className={styles.userEmail}>{user?.email}</div>
+                  </div>
                 </div>
-                <div className={styles.userMeta}>
-                  <div className={styles.userName}>{user?.name}</div>
-                  <div className={styles.userEmail}>{user?.email}</div>
+              ) : (
+                <div className={styles.authButtons}>
+                  <Link
+                    href="/login"
+                    prefetch={false}
+                    onClick={() => setIsMenuOpen(false)}
+                    className={styles.authLink}
+                  >
+                    Sign In
+                  </Link>
+                  <Link
+                    href="/register"
+                    prefetch={false}
+                    onClick={() => setIsMenuOpen(false)}
+                    className={styles.authLinkRegister}
+                  >
+                    Register
+                  </Link>
                 </div>
-              </div>
-            ) : (
-              <div className={styles.authButtons}>
-                <Link
-                  href="/login"
-                  prefetch={false}
-                  onClick={() => setIsMenuOpen(false)}
-                  className={styles.authLink}
-                >
-                  Sign In
-                </Link>
-                <Link
-                  href="/register"
-                  prefetch={false}
-                  onClick={() => setIsMenuOpen(false)}
-                  className={styles.authLinkRegister}
-                >
-                  Register
-                </Link>
-              </div>
-            )}
-          </div>
-
-          {/* MAIN NAVIGATION LINKS */}
-          <div style={{ padding: "0 16px 12px" }}>
-            <CurrencySelector />
-          </div>
-
-          <nav className={styles.drawerNav}>
-            <Link href="/" prefetch={false} onClick={() => setIsMenuOpen(false)} className={styles.navItem}>
-              <span>Home</span>
-            </Link>
-            <Link href="/products" prefetch={false} onClick={() => setIsMenuOpen(false)} className={styles.navItem}>
-              <span>Shop All Jewellery</span>
-            </Link>
-            <Link href="/categories" prefetch={false} onClick={() => setIsMenuOpen(false)} className={styles.navItem}>
-              <span>Collections</span>
-            </Link>
-            <Link href="/custom-jewellery" prefetch={false} onClick={() => setIsMenuOpen(false)} className={styles.navItem}>
-              <span>Custom Jewellery</span>
-            </Link>
-            <Link href="/about" prefetch={false} onClick={() => setIsMenuOpen(false)} className={styles.navItem}>
-              <span>Our Story</span>
-            </Link>
-            <Link href="/manufacturing" prefetch={false} onClick={() => setIsMenuOpen(false)} className={styles.navItem}>
-              <span>Our Manufacturing</span>
-            </Link>
-            <Link href="/reviews" prefetch={false} onClick={() => setIsMenuOpen(false)} className={styles.navItem}>
-              <span>Customer Reviews</span>
-            </Link>
-            <Link href="/blog" prefetch={false} onClick={() => setIsMenuOpen(false)} className={styles.navItem}>
-              <span>Blog & Guides</span>
-            </Link>
-            <Link href="/contact" prefetch={false} onClick={() => setIsMenuOpen(false)} className={styles.navItem}>
-              <span>Contact Us</span>
-            </Link>
-            <Link href="/wishlist" prefetch={false} onClick={() => setIsMenuOpen(false)} className={styles.navItem}>
-              <span>My Wishlist</span>
-              {productIds.length > 0 && (
-                <span className={styles.navBadge}>{productIds.length}</span>
               )}
-            </Link>
-            <Link href="/orders" prefetch={false} onClick={() => setIsMenuOpen(false)} className={styles.navItem}>
-              <span>My Orders</span>
-            </Link>
-            <Link href="/cart" prefetch={false} onClick={() => setIsMenuOpen(false)} className={styles.navItem}>
-              <span>{basketLabel} ({formatDisplayPrice(totalPrice, storeCurrency)})</span>
-              {totalItems > 0 && <span className={styles.navBadge}>{totalItems}</span>}
-            </Link>
-            {isAdmin && (
-              <Link
-                href="/admin/dashboard"
-                prefetch={false}
-                onClick={() => setIsMenuOpen(false)}
-                className={`${styles.navItem} ${styles.adminNav}`}
-              >
-                <span>Admin Console</span>
-              </Link>
+          </div>
+        }
+        footer={
+          <div className={styles.drawerFooterStack}>
+            <div className={styles.currencyRow}>
+              <span className={styles.navGroupTitle}>Show prices in</span>
+              <CurrencySelector variant="block" openUp />
+            </div>
+            {mounted && isAuthenticated && (
+            <button
+              type="button"
+              onClick={() => {
+                logout();
+                setIsMenuOpen(false);
+                router.push("/");
+              }}
+              className={styles.logoutBtn}
+            >
+              Sign Out
+            </button>
             )}
-            <Link href="/account" prefetch={false} onClick={() => setIsMenuOpen(false)} className={styles.navItem}>
-              <span>Account Settings</span>
-            </Link>
+          </div>
+        }
+      >
+        <div className={styles.drawerContent}>
+
+          <nav className={styles.drawerNav} aria-label="Menu">
+            {menuGroups.map((group) => (
+              <div key={group.title} className={styles.navGroup}>
+                <span className={styles.navGroupTitle}>{group.title}</span>
+                {group.links.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    prefetch={false}
+                    onClick={() => setIsMenuOpen(false)}
+                    className={`${styles.navItem} ${link.highlight ? styles.adminNav : ""}`}
+                  >
+                    <span>{link.label}</span>
+                  </Link>
+                ))}
+              </div>
+            ))}
           </nav>
 
-          {isAuthenticated && (
-            <div className={styles.drawerFooter}>
-              <button
-                type="button"
-                onClick={() => {
-                  logout();
-                  setIsMenuOpen(false);
-                  router.push("/");
-                }}
-                className={styles.logoutBtn}
-              >
-                Sign Out
-              </button>
-            </div>
-          )}
         </div>
       </Drawer>
     </div>

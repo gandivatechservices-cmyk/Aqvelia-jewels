@@ -26,7 +26,7 @@ import {
 import { useAuth, useCart, useDeliverySettings, useStoreCurrency } from "hooks";
 import { offersService, type Coupon } from "../../utility/services/offers";
 import { findBestItemOffer, estimateItemComparePrice } from "../../utility/activeOffers";
-import { formatPrice, formatPriceCompact } from "../../utility/formatMoney";
+import { formatPrice } from "../../utility/formatMoney";
 import { formatDisplayPrice } from "../../lib/currency/displayCurrencyStore";
 import { localizeMoneyText } from "../../lib/currency/moneyText";
 import { useDisplayCurrency } from "../../hooks/useDisplayCurrency";
@@ -101,10 +101,11 @@ const CartItemsList = memo(function CartItemsList({
   onRemove,
 }: CartItemsListProps) {
   const delivery = useDeliverySettings();
-  // The free-shipping amount is the store's own threshold, in the store currency; no amount is shown until both are known.
+  useDisplayCurrency(); // re-render when the shopper changes currency
+  // The free-shipping amount is the store's own threshold, shown in the chosen currency; no amount is shown until both are known.
   const freeShippingNote =
     delivery && delivery.currency && delivery.freeDeliveryThreshold > 0
-      ? `On orders above ${formatPriceCompact(delivery.freeDeliveryThreshold, delivery.currency)}`
+      ? `On orders above ${formatDisplayPrice(delivery.freeDeliveryThreshold, delivery.currency)}`
       : "On qualifying orders";
 
   return (
@@ -484,13 +485,6 @@ function CartContent() {
             { label: "Home", href: "/" },
             { label: "Cart" },
           ]}
-          badge={
-            !isInitialLoading && items.length > 0 ? (
-              <span className={styles.countBadge}>
-                {totalItems} {totalItems === 1 ? "item" : "items"}
-              </span>
-            ) : undefined
-          }
           actions={
             !isInitialLoading && items.length > 0 ? (
               <Button

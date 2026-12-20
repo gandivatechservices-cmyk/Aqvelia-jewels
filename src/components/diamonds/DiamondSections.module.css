@@ -1,12 +1,17 @@
-/* "Shop Diamonds by Shape" on the home page */
+/* "Shop Diamonds by Shape" on the home page: same width, heading and tabs as the other home sections */
 .section {
-  padding: clamp(24px, 4vw, 48px) clamp(16px, 3vw, 40px);
-  background: #FAF8F4;
-  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
 }
 
 .title {
+  position: relative;
+  display: inline-block;
+  align-self: flex-start;
   margin: 0 0 18px;
+  padding-bottom: 10px;
   font-family: var(--font-serif, "Playfair Display", serif);
   font-size: clamp(1.35rem, 2vw, 1.7rem);
   font-weight: 700;
@@ -14,40 +19,86 @@
   color: #242321;
 }
 
-/* Diamond type switch: equal-width buttons that line up on every screen */
+/* Small gold underline, as on "Our Signature Bestsellers" */
+.title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 48px;
+  height: 2px;
+  background: #A77B3F;
+}
+
+/* Diamond type switch: pill tabs, scroll sideways on small screens */
 .tabs {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  position: relative; /* tab positions are measured from this row when centring the chosen one */
+  display: flex;
+  scroll-padding-inline: 16px;
   gap: 10px;
-  max-width: 460px;
-  margin-bottom: clamp(20px, 3vw, 32px);
+  margin-bottom: clamp(20px, 3vw, 28px);
+  padding: 2px 1px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 
-.tabs > button {
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 0 22px;
+  border: 1px solid #E4D9C8;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  color: #211A14;
+  font-family: var(--font-sans, "Montserrat", sans-serif);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-size: 0.8125rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
+.tab:hover {
+  background: #FBF6EC;
+  border-color: #A77B3F;
+  color: #8A6430;
+}
+
+.tabActive,
+.tabActive:hover {
+  background: #211A14;
+  border-color: #211A14;
+  color: #FAF8F4;
+  box-shadow: 0 8px 18px -10px rgba(33, 26, 20, 0.6);
+}
+
+.tab:focus-visible,
 .shapeCard:focus-visible {
   outline: 2px solid #A77B3F;
   outline-offset: 2px;
 }
 
-/* By shape: preview on the left, shapes on the right */
+/* Preview card on the left, shape grid on the right */
 .shapeSection {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: clamp(24px, 4vw, 56px);
-  align-items: start;
+  gap: clamp(20px, 4vw, 48px);
+  align-items: stretch;
 }
 
 .shapePreview {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 24px;
   align-items: center;
-  padding: clamp(20px, 3vw, 36px);
+  padding: clamp(20px, 3vw, 32px);
   background: #FFFFFF;
   border: 1px solid #E9E2D8;
   border-radius: 14px;
@@ -56,6 +107,10 @@
 
 .shapePreviewIcon {
   display: block;
+}
+
+.shapePreviewBody {
+  min-width: 0;
 }
 
 .shapePreviewTitle {
@@ -68,53 +123,100 @@
 }
 
 .shapePreviewText {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   font-size: 0.9rem;
   line-height: 1.6;
   color: #55504A;
 }
 
-.shapePreviewLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: #A77B3F;
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.shapePreviewLink:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+/* Shapes: two rows that scroll sideways; about 3.5 tiles show so it's clear there are more */
+.shapeStrip {
+  --shape-gap: 10px;
+  --shape-tile: calc((100% - 3 * var(--shape-gap)) / 3.4);
+  position: relative;
+  min-width: 0;
+  align-self: center;
 }
 
 .shapeGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
-  gap: 8px;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: var(--shape-tile);
+  gap: var(--shape-gap);
   margin: 0;
-  padding: 0;
+  padding: 4px 2px 6px;
   list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.shapeGrid::-webkit-scrollbar {
+  display: none;
+}
+
+.shapeGrid > li {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+.stripArrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #E9E2D8;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  color: #242321;
+  box-shadow: 0 4px 14px rgba(33, 26, 20, 0.12);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: opacity 0.2s ease;
+}
+
+.stripArrow:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stripArrowPrev {
+  left: -14px;
+}
+
+.stripArrowNext {
+  right: -14px;
 }
 
 .shapeCard {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 10px;
+  height: 100%;
   padding: 16px 8px 14px;
-  border: 1px solid transparent;
+  border: 1px solid #EFE8DD;
   border-radius: 12px;
+  background: #FFFFFF;
   color: #242321;
   text-decoration: none;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .shapeCard:hover,
 .shapeCardActive {
   border-color: #A77B3F;
-  background: #FFFFFF;
   box-shadow: 0 4px 14px rgba(167, 123, 63, 0.14);
 }
 
@@ -124,25 +226,54 @@
 }
 
 .shapeName {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 500;
   text-align: center;
 }
 
 @media (max-width: 900px) {
   .shapeSection {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 520px) {
+/* PHONES: preview stacks; shapes swipe, no arrows */
+@media (max-width: 560px) {
+  .stripArrow {
+    display: none;
+  }
+
+  .shapeStrip {
+    --shape-gap: 8px;
+  }
+
   .shapePreview {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
+    gap: 16px;
     text-align: center;
   }
 
-  .tabs {
-    max-width: none;
+  .shapePreviewIcon {
+    width: 120px;
+    height: 120px;
+  }
+
+  .shapeGrid {
+    gap: 8px;
+  }
+
+  .shapeCard {
+    padding: 12px 4px 10px;
+    gap: 8px;
+  }
+
+  .shapeName {
+    font-size: 0.8rem;
+  }
+
+  .tab {
+    padding: 0 18px;
+    font-size: 0.72rem;
   }
 }

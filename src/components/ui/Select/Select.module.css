@@ -136,6 +136,12 @@
   animation: menuIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.menuTop {
+  top: auto;
+  bottom: calc(100% + 4px);
+  transform-origin: bottom center;
+}
+
 .menuRight {
   left: auto;
   right: 0;

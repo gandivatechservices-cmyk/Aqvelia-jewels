@@ -84,13 +84,6 @@ function OrdersView() {
             { label: "My Account", href: "/account" },
             { label: "Order History" },
           ]}
-          badge={
-            !loading && orders.length > 0 ? (
-              <span className={styles.orderCountBadge}>
-                {orders.length} {orders.length === 1 ? "order" : "orders"} placed
-              </span>
-            ) : undefined
-          }
           ariaLabel="My Jewelry Orders"
         />
 

@@ -174,20 +174,27 @@
 .drawerContent {
   display: flex;
   flex-direction: column;
-  height: 100%;
   padding: 4px 0;
 }
 
+/* Drawer header holds the user (or Sign In / Register); its title box must fill the row and allow shrinking */
+.menuDrawer [id="drawer-title"] {
+  flex: 1;
+  min-width: 0;
+  font-weight: inherit;
+}
+
 .drawerUserSection {
-  padding-bottom: 16px;
-  border-bottom: 1px solid #E9E2D8;
-  margin-bottom: 16px;
+  width: 100%;
+  min-width: 0;
+  padding-right: 8px;
 }
 
 .userInfo {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
 }
 
 .userAvatar {
@@ -200,11 +207,21 @@
   align-items: center;
   justify-content: center;
   border: 1px solid rgba(167, 123, 63, 0.3);
+  flex-shrink: 0;
 }
 
 .userMeta {
   display: flex;
   flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.userName,
+.userEmail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .userName {
@@ -292,6 +309,27 @@
   text-transform: uppercase;
 }
 
+.navGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.navGroup + .navGroup {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #F1EBE2;
+}
+
+.navGroupTitle {
+  padding: 0 12px 4px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #A8A097;
+}
+
 .adminNav {
   color: #A77B3F;
   font-weight: 600;
@@ -307,11 +345,7 @@
   border: 1px solid #dcfce7;
 }
 
-.drawerFooter {
-  padding-top: 16px;
-  border-top: 1px solid #E9E2D8;
-}
-
+/* Sign Out sits in the drawer's own footer, so it stays at the bottom while the links scroll */
 .logoutBtn {
   width: 100%;
   padding: 10px;
@@ -348,4 +382,21 @@
 
 :global([data-header-mode="transparent"]) .cartIcon {
   color: #ffffff;
+}
+
+/* Drawer footer: currency picker, then Sign Out */
+.drawerFooterStack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.currencyRow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.currencyRow .navGroupTitle {
+  padding: 0;
 }

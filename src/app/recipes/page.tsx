@@ -70,11 +70,6 @@ export default function RecipesPage() {
             { label: "Home", href: "/" },
             { label: "Recipes" },
           ]}
-          badge={
-            <span className={styles.countBadge}>
-              {filteredRecipes.length} {filteredRecipes.length === 1 ? "Guide" : "Guides"}
-            </span>
-          }
           ariaLabel="Recipes and Pairing Guides"
         />
 

@@ -41,27 +41,6 @@ export default function CatalogsPage() {
             { label: "Home", href: "/" },
             { label: "Catalogs" },
           ]}
-          badge={
-            !loading ? (
-              <span
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  fontSize: "0.75rem",
-                  fontWeight: 600,
-                  color: "#DFC08A",
-                  backgroundColor: "rgba(167, 123, 63, 0.2)",
-                  border: "1px solid rgba(167, 123, 63, 0.4)",
-                  padding: "4px 14px",
-                  borderRadius: "9999px",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.05em",
-                }}
-              >
-                {showcase.length} {showcase.length === 1 ? "Catalog" : "Catalogs"} Available
-              </span>
-            ) : undefined
-          }
           ariaLabel="Jewellery Catalogs"
           cta={{ label: "Explore the catalogs ↓", href: "#hero-content" }}
         />

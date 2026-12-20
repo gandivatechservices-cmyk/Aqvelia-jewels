@@ -6,10 +6,17 @@ import { useDisplayCurrency } from "../../../hooks/useDisplayCurrency";
 import { useStoreCurrency } from "../../../hooks/useStoreCurrency";
 import styles from "./CurrencySelector.module.css";
 
-type Props = { className?: string };
+type Props = {
+  className?: string;
+  /** "compact" is the small pill for headers; "block" fills its container and shows the currency name too. */
+  variant?: "compact" | "block";
+  /** Open the list upwards, e.g. when the selector sits at the bottom of a menu. */
+  openUp?: boolean;
+};
 
 /** Lets a shopper pick the currency prices are shown in. Checkout still charges in the store currency. */
-export function CurrencySelector({ className = "" }: Props) {
+export function CurrencySelector({ className = "", variant = "compact", openUp = false }: Props) {
+  const block = variant === "block";
   const storeCurrency = useStoreCurrency();
   const { displayCurrency, ratesStatus, setDisplayCurrency } = useDisplayCurrency();
   const value = displayCurrency ?? storeCurrency;
@@ -26,21 +33,22 @@ export function CurrencySelector({ className = "" }: Props) {
   const options = currencies.map((currency) => ({
     value: currency.code,
     label: `${currency.code} · ${currency.name}`,
-    shortLabel: currency.code,
+    shortLabel: block ? `${currency.code} · ${currency.name}` : currency.code,
   }));
 
   return (
     <div
-      className={`${styles.wrapper} ${className}`}
+      className={`${styles.wrapper} ${block ? styles.block : ""} ${className}`}
       title={ratesStatus === "error" ? "Exchange rates unavailable right now" : "Show prices in"}
     >
       <Select
-        variant="pill"
-        size="sm"
-        fullWidth={false}
+        variant={block ? "default" : "pill"}
+        size={block ? "md" : "sm"}
+        fullWidth={block}
         searchable
-        menuAlign="right"
-        menuMinWidth={240}
+        menuAlign={block ? "left" : "right"}
+        menuPlacement={openUp ? "top" : "bottom"}
+        menuMinWidth={block ? undefined : 240}
         ariaLabel="Show prices in currency"
         options={options}
         value={value}

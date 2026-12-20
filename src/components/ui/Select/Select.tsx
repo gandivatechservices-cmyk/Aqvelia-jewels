@@ -19,6 +19,7 @@ export function Select<T extends string = string>({
   fullWidth = true,
   variant = "default",
   menuAlign = "left",
+  menuPlacement = "bottom",
   menuMinWidth,
   ariaLabel,
   className = "",
@@ -171,7 +172,7 @@ export function Select<T extends string = string>({
 
         {isOpen && (
           <div
-            className={`${styles.dropdown} ${menuAlign === "right" ? styles.menuRight : ""}`}
+            className={`${styles.dropdown} ${menuAlign === "right" ? styles.menuRight : ""} ${menuPlacement === "top" ? styles.menuTop : ""}`}
             style={menuMinWidth !== undefined ? { minWidth: menuMinWidth } : undefined}
             role="presentation"
           >

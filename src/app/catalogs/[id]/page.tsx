@@ -68,27 +68,6 @@ export default function CatalogDetailPage() {
             { label: "Catalogs", href: "/catalogs" },
             { label: catalog?.name || "Catalog" },
           ]}
-          badge={
-            !loading && products.length > 0 ? (
-              <span
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  fontSize: "0.75rem",
-                  fontWeight: 600,
-                  color: "#DFC08A",
-                  backgroundColor: "rgba(167, 123, 63, 0.2)",
-                  border: "1px solid rgba(167, 123, 63, 0.4)",
-                  padding: "4px 14px",
-                  borderRadius: "9999px",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.05em",
-                }}
-              >
-                {products.length} {products.length === 1 ? "Piece" : "Pieces"} Available
-              </span>
-            ) : undefined
-          }
           ariaLabel={catalog?.name || "Catalog Details"}
         />
 

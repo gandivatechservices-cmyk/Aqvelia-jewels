@@ -13,7 +13,9 @@ import {
   HeartIcon,
   TruckIcon,
   ArrowRightIcon,
+  LockIcon,
 } from "../../components/icons";
+import { ResetPasswordModal } from "./ResetPasswordModal";
 import { useAuth, useStoreCurrency, useWishlist } from "hooks";
 import { ordersService, type Order } from "../../utility/services";
 import { formatPrice } from "../../utility/formatMoney";
@@ -53,6 +55,9 @@ function AccountDashboard() {
     return parts[0][0].toUpperCase();
   };
 
+  const [resetOpen, setResetOpen] = useState(false);
+  const [resetKey, setResetKey] = useState(0); // new key = popup starts fresh each time
+
   const handleLogout = () => {
     logout();
     router.push("/login");
@@ -71,21 +76,6 @@ function AccountDashboard() {
             { label: "Home", href: "/" },
             { label: "My Account" },
           ]}
-          badge={
-            <span className={styles.headerRoleBadge}>
-              {user?.role?.toUpperCase() || "PATRON"}
-            </span>
-          }
-          actions={
-            <button
-              type="button"
-              className={styles.headerLogoutBtn}
-              onClick={handleLogout}
-              title="Sign Out"
-            >
-              Sign Out
-            </button>
-          }
           ariaLabel="Client Account Dashboard"
         />
 
@@ -120,6 +110,21 @@ function AccountDashboard() {
                     <span className={styles.navBadge}>{productIds.length}</span>
                   )}
                 </Link>
+
+                <button
+                  type="button"
+                  className={styles.navItem}
+                  onClick={() => {
+                    setResetKey((k) => k + 1);
+                    setResetOpen(true);
+                  }}
+                >
+                  <div className={styles.navItemLeft}>
+                    <LockIcon size={18} style={{ color: "var(--color-primary)" }} />
+                    <span>Reset Password</span>
+                  </div>
+                  <ArrowRightIcon size={14} />
+                </button>
               </div>
 
               <button type="button" className={styles.logoutBtn} onClick={handleLogout}>
@@ -190,6 +195,10 @@ function AccountDashboard() {
             </main>
           </div>
         </Container>
+
+        {user?.email && (
+          <ResetPasswordModal key={resetKey} open={resetOpen} email={user.email} onClose={() => setResetOpen(false)} />
+        )}
       </div>
     </StoreLayout>
   );

@@ -28,6 +28,8 @@ export type SelectProps<T = string> = {
   variant?: "default" | "pill";
   /** Which edge of the button the list lines up with */
   menuAlign?: "left" | "right";
+  /** Open the list above the button (for selects near the bottom of the screen) */
+  menuPlacement?: "bottom" | "top";
   /** Minimum width of the list, e.g. 220 or "16rem" */
   menuMinWidth?: number | string;
   /** Accessible name when there is no visible label */

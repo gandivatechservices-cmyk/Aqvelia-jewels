@@ -46,14 +46,6 @@ export default function WishlistPage() {
             { label: "Home", href: "/" },
             { label: "Wishlist" },
           ]}
-          badge={
-            !loading && wishlistedProducts.length > 0 ? (
-              <span className={styles.countBadge}>
-                {wishlistedProducts.length}{" "}
-                {wishlistedProducts.length === 1 ? "saved piece" : "saved pieces"}
-              </span>
-            ) : undefined
-          }
           ariaLabel="My Saved Jewelry"
         />
 

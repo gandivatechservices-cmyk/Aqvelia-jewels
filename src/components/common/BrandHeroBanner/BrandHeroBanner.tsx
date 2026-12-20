@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { LeafIcon, SparklesIcon, TagIcon } from "components/icons";
+import { LeafIcon, SparklesIcon } from "components/icons";
 import { CategoryHeroBanner } from "../CategoryHeroBanner";
 import styles from "./BrandHeroBanner.module.css";
 
@@ -52,11 +52,6 @@ export function BrandHeroBanner({ name, description, productCount, bannerUrl, lo
         </div>
         <p className={styles.description}>{text}</p>
         <div className={styles.chips}>
-          {typeof productCount === "number" && (
-            <span className={styles.chip}>
-              <TagIcon size={13} /> <strong>{productCount}</strong> {productCount === 1 ? "Product" : "Products"} Available
-            </span>
-          )}
           <span className={styles.chip}>
             <SparklesIcon size={13} /> 100% Quality Checked
           </span>

@@ -1,56 +1,60 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { TruckIcon, ShieldCheckIcon, RefreshCwIcon, DiamondIcon } from "../../icons";
 import { useDeliverySettings } from "../../../hooks/useDeliverySettings";
-import { formatPriceCompact } from "../../../utility/formatMoney";
+import { useDisplayCurrency } from "../../../hooks/useDisplayCurrency";
 import styles from "./ServiceBenefits.module.css";
 
-export function ServiceBenefits({ className = "" }: { className?: string }) {
+export type ServiceBenefit = {
+  icon: ReactNode;
+  title: string;
+  subtitle: string;
+};
+
+export type ServiceBenefitsProps = {
+  /** Replace the default store benefits with your own list. */
+  items?: ServiceBenefit[];
+  className?: string;
+};
+
+/** Trust strip: free shipping, returns, certification, secure payment. Cards on every screen size. */
+export function ServiceBenefits({ items, className = "" }: ServiceBenefitsProps) {
   const delivery = useDeliverySettings();
-  // The free-delivery amount is the store's own threshold, in the store currency; no amount is shown until both are known.
+  // Subscribing re-renders this strip when the shopper picks another currency (or the rates arrive).
+  const { formatDisplayPrice } = useDisplayCurrency();
+  // The store's free-delivery threshold, shown in the shopper's chosen currency; no amount until it is known.
   const freeDeliveryFrom =
     delivery && delivery.currency && delivery.freeDeliveryThreshold > 0
-      ? formatPriceCompact(delivery.freeDeliveryThreshold, delivery.currency)
+      ? formatDisplayPrice(delivery.freeDeliveryThreshold, delivery.currency)
       : null;
 
-  const benefits = [
+  const benefits: ServiceBenefit[] = items ?? [
     {
-      icon: <TruckIcon size={20} />,
+      icon: <TruckIcon size={22} />,
       title: "Free Shipping",
       subtitle: freeDeliveryFrom ? `On orders above ${freeDeliveryFrom}` : "On qualifying orders",
     },
-    {
-      icon: <RefreshCwIcon size={20} />,
-      title: "30 Days Easy Return",
-      subtitle: "Hassle Free",
-    },
-    {
-      icon: <DiamondIcon size={20} />,
-      title: "Certified Jewellery",
-      subtitle: "100% Authentic",
-    },
-    {
-      icon: <ShieldCheckIcon size={20} />,
-      title: "Secure Payments",
-      subtitle: "Multiple Options",
-    },
+    { icon: <RefreshCwIcon size={22} />, title: "30 Days Easy Return", subtitle: "Hassle free returns" },
+    { icon: <DiamondIcon size={22} />, title: "Certified Jewellery", subtitle: "100% authentic" },
+    { icon: <ShieldCheckIcon size={22} />, title: "Secure Payments", subtitle: "Multiple options" },
   ];
 
   return (
-    <section className={`${styles.wrapper} ${className}`} aria-label="Store Benefits & Guarantees">
-      <div className={styles.grid}>
+    <section className={`${styles.wrapper} ${className}`} aria-label="Store benefits and guarantees">
+      <ul className={styles.grid}>
         {benefits.map((item) => (
-          <div key={item.title} className={styles.item}>
-            <div className={styles.iconCircle} aria-hidden="true">
+          <li key={item.title} className={styles.item}>
+            <span className={styles.icon} aria-hidden="true">
               {item.icon}
-            </div>
-            <div className={styles.content}>
-              <h3 className={styles.title}>{item.title}</h3>
-              <p className={styles.subtitle}>{item.subtitle}</p>
-            </div>
-          </div>
+            </span>
+            <span className={styles.content}>
+              <span className={styles.title}>{item.title}</span>
+              <span className={styles.subtitle}>{item.subtitle}</span>
+            </span>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

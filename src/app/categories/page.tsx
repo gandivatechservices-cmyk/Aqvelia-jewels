@@ -103,13 +103,6 @@ export default function AllCategoriesPage() {
             { label: "Home", href: "/" },
             { label: "All Categories" },
           ]}
-          badge={
-            !loading && categories.length > 0 ? (
-              <span className={styles.countBadge}>
-                {rootCategories.length} Handcrafted Collections
-              </span>
-            ) : undefined
-          }
           ariaLabel="All Collections"
           cta={{ label: "Explore the collections ↓", href: "#hero-content" }}
         />

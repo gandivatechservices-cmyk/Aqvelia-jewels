@@ -79,13 +79,12 @@ export default function HomePage() {
           {/* 2. SERVICE BENEFITS TRUST STRIP */}
           <ServiceBenefits />
 
-          {/* 3. EXPLORE THE COLLECTION (BENTO GRID) */}
+          {/* 3. EXPLORE THE COLLECTION (scrolling strip of round tiles) */}
           <CollectionShowcase
             title="Explore the collection"
             viewAllText="View all collections"
             viewAllHref="/categories"
             categories={categories}
-            limit={6}
             loading={categoriesLoading}
             error={categoriesError}
           />

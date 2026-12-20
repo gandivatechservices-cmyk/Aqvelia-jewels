@@ -69,19 +69,30 @@ export function useDiamondShapeDetails(): DiamondShape[] {
 }
 
 /**
- * Stone shapes sold in the store (e.g. Round, Oval), each with its photo and description. Only shapes that products
- * use are listed, so a link never leads to an empty page. Shapes an admin has hidden are left out; the rest follow
- * the admin's order, and shapes with no record come last, A to Z.
+ * Stone shapes for the store (e.g. Round, Oval), each with its photo and description. Shapes an admin has hidden are
+ * left out; the rest follow the admin's order, and shapes with no record come last, A to Z.
+ * By default only shapes that products use are listed. With `includeAll`, every shape the admin has added is listed
+ * too, with a count of 0 when no product uses it yet.
  */
-export function stoneShapes(counts: AttributeCounts | null, details: DiamondShape[] = []): ShopShape[] {
+export function stoneShapes(
+  counts: AttributeCounts | null,
+  details: DiamondShape[] = [],
+  { includeAll = false }: { includeAll?: boolean } = {},
+): ShopShape[] {
   if (!counts) return [];
   const byKey = new Map(details.map((shape) => [shape.key, shape]));
   const rank = (key: string) => byKey.get(key)?.sortOrder ?? Number.MAX_SAFE_INTEGER;
-  return buildAttrOptionsFromCounts(counts, "shape")
-    .map((option) => {
-      const detail = byKey.get(diamondShapeKey(option.value));
-      return { ...option, imageUrl: detail?.imageUrl, description: detail?.description };
-    })
+  const sold: ShopShape[] = buildAttrOptionsFromCounts(counts, "shape").map((option) => {
+    const detail = byKey.get(diamondShapeKey(option.value));
+    return { ...option, imageUrl: detail?.imageUrl, description: detail?.description };
+  });
+  const soldKeys = new Set(sold.map((shape) => diamondShapeKey(shape.value)));
+  const extra: ShopShape[] = includeAll
+    ? details
+        .filter((shape) => !soldKeys.has(shape.key))
+        .map((shape) => ({ label: shape.name, value: shape.name, count: 0, imageUrl: shape.imageUrl, description: shape.description }))
+    : [];
+  return [...sold, ...extra]
     .filter((option) => byKey.get(diamondShapeKey(option.value))?.isActive !== false)
     .sort((a, b) => rank(diamondShapeKey(a.value)) - rank(diamondShapeKey(b.value)) || a.label.localeCompare(b.label));
 }

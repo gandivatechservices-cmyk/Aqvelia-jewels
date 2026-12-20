@@ -99,13 +99,6 @@ export default function BrandsPage() {
             { label: "Home", href: "/" },
             { label: "Brands" },
           ]}
-          badge={
-            !loading ? (
-              <span className={styles.brandCountBadge}>
-                {filteredBrands.length} {filteredBrands.length === 1 ? "Brand" : "Brands"}
-              </span>
-            ) : undefined
-          }
           ariaLabel="Jewelry Brands & Designers"
           cta={{ label: "Explore the brands ↓", href: "#hero-content" }}
         />

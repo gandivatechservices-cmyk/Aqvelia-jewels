@@ -1,6 +1,6 @@
 "use client";
 
-import { DiamondIcon, SparklesIcon, TagIcon } from "components/icons";
+import { DiamondIcon, SparklesIcon } from "components/icons";
 import { useState } from "react";
 import styles from "./CategoryHeroBanner.module.css";
 
@@ -98,7 +98,6 @@ export function CategoryHeroBanner({
   eyebrowText,
   categoryName,
   description,
-  productCount,
   imageSrc,
   imageAlt,
   className = "",
@@ -128,14 +127,6 @@ export function CategoryHeroBanner({
 
         {/* METADATA CHIPS ROW */}
         <div className={styles.metaRow}>
-          {typeof productCount === "number" && (
-            <div className={styles.metaChip}>
-              <TagIcon size={13} className={styles.metaChipIcon} />
-              <span>
-                <strong>{productCount}</strong> {productCount === 1 ? "Piece" : "Pieces"} Available
-              </span>
-            </div>
-          )}
 
           <div className={styles.metaChip}>
             <SparklesIcon size={13} className={styles.metaChipIcon} />

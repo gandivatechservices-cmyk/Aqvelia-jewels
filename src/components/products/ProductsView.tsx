@@ -929,11 +929,6 @@ function ProductsViewContent({ initialCategorySlug }: ProductsViewProps) {
           subtitle={heroData.subtitle}
           image={heroData.image}
           breadcrumbs={breadcrumbItems}
-          badge={
-            <span className={styles.headerCountBadge}>
-              {totalProducts} {totalProducts === 1 ? "Piece" : "Pieces"} Available
-            </span>
-          }
           ariaLabel={heroData.ariaLabel}
           cta={{ label: "Explore the pieces ↓", href: "#hero-content" }}
         />

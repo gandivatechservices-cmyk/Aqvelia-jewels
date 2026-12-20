@@ -25,7 +25,9 @@ import {
   ShieldCheckIcon,
   TruckIcon,
   ShoppingBagIcon,
+  ShareIcon,
 } from "../../../components/icons";
+import { App } from "antd";
 import {
   catalogService,
   DIAMOND_ORIGIN_LABELS,
@@ -325,6 +327,28 @@ export default function ProductDetailPage({
   const activeImage = galleryImages[selectedImageIndex] || galleryImages[0];
   const isWishlisted = product ? wishlistedIds.includes(product._id) : false;
 
+  // Share: the phone's own share sheet when there is one, otherwise copy the link.
+  const { message } = App.useApp();
+  const shareProduct = async () => {
+    if (!product) return;
+    const url = window.location.href;
+    const data = { title: product.name, text: `Take a look at ${product.name}`, url };
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share(data);
+        return;
+      } catch (err) {
+        if (err instanceof DOMException && err.name === "AbortError") return; // shopper closed the sheet
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      message.success("Link copied to clipboard");
+    } catch {
+      message.error("Could not copy the link");
+    }
+  };
+
   const currentVariantId = variant?._id || product?.variants?.[0]?._id;
 
   // Diamonds for the whole product plus the ones set only in the selected variant
@@ -605,6 +629,19 @@ export default function ProductDetailPage({
                 aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
               >
                 <HeartIcon size={20} filled={isWishlisted} />
+              </button>
+
+              <button
+                type="button"
+                className={styles.floatingShareBtn}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  void shareProduct();
+                }}
+                aria-label="Share this product"
+                title="Share"
+              >
+                <ShareIcon size={18} />
               </button>
 
               <button
